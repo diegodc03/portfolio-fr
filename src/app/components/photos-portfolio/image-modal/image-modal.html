@@ -1,0 +1,21 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)" [style.view-transition-name]="'modal-' + allPhotos()[localIndex()].id">
+  <button class="close-btn" (click)="onClose()">&times;</button>
+
+  <button class="nav-btn prev" (click)="prev()">
+    &#10094;
+  </button>
+
+  <div class="image-container" (mouseenter)="onImageMouseEnter()" (mouseleave)="onImageMouseLeave()">
+    <img [src]="allPhotos()[localIndex()].image" [alt]="allPhotos()[localIndex()].title">
+  </div>
+
+  <button class="nav-btn next" (click)="next()">
+    &#10095;
+  </button>
+
+  <div class="progress-container">
+    <mat-progress-spinner mode="determinate" [value]="progress()" diameter="40" strokeWidth="3"></mat-progress-spinner>
+  </div>
+
+  <div class="counter">{{ localIndex() + 1 }} / {{ allPhotos().length }}</div>
+</div>

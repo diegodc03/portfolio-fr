@@ -9,7 +9,7 @@
     @for (columna of columns(); track $index) {
       <div class="column">
         @for (foto of columna; track foto.id) {
-          <img [src]="foto.image" [alt]="foto.title" loading="lazy">
+          <img [src]="foto.image" [alt]="foto.title" loading="lazy" (click)="onPhotoClick(foto)" class="clickable-image" [style.view-transition-name]="'photo-' + foto.id">
         }
       </div>
     }

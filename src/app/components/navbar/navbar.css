@@ -16,7 +16,7 @@
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-  z-index: 1000;
+  z-index: 888;
   transition: top 0.4s ease-in-out;
 }
 
@@ -109,7 +109,7 @@
   color: var(--text-primary);
   cursor: pointer;
   user-select: none;
-  z-index: 1100;
+  z-index: 889;
 }
 
 /* ============================================================

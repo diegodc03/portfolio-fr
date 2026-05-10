@@ -3,13 +3,26 @@ import { CarrouselItem } from '../../../pages/photos-portfolio/model/CarouselIte
 import { Carrousel } from '../../../pages/photos-portfolio/model/Carrousel';
 import { MatAccordion } from '@angular/material/expansion';
 import { ExpansionPanel } from '../expansion-panel/expansion-panel';
+import { ImageModal } from '../image-modal/image-modal';
 
 @Component({
   selector: 'app-expansion-panel-father',
-  imports: [MatAccordion, ExpansionPanel],
+  imports: [MatAccordion, ExpansionPanel, ImageModal],
   templateUrl: './expansion-panel-father.html',
+  styleUrl: './expansion-panel-father.css',
 })
 export class ExpansionPanelFather {
+
+  selectedPhotoIndex = signal<number | null>(null);
+
+  openModal(photo: CarrouselItem) {
+    const index = this.allPhotos().findIndex(p => p.id === photo.id);
+    this.selectedPhotoIndex.set(index);
+  }
+
+  closeModal() {
+    this.selectedPhotoIndex.set(null);
+  }
 
   allPhotos = signal<CarrouselItem[]>([
     { id: 1,  image: 'photos/Asturias y Vacaciones con Natalia 2.JPG',  title: 'Asturias y Vacaciones con Natalia 2',  group: 1 },
