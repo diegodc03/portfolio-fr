@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { currentLang } from '../../services/translation.service';
 
 @Component({
   selector: 'app-achievements',
@@ -8,29 +9,36 @@ import { Component } from '@angular/core';
   styleUrl: './achievements.css',
 })
 export class Achievements {
-  // Datos de Idiomas
-  languages = [
-    { name: 'Español', level: 'Nativo', percentage: 100 },
-    { name: 'Inglés', level: 'B2 (52/100)', percentage: 60 }
-  ];
+  lang = currentLang;
 
-  // Datos de Premios
-  awards = [
-    {
-      title: '1º Premio Hackathon IA',
-      organizer: 'Viewnext Generativa',
-      icon: '🏆' // Puedes usar un emoji o un icono SVG
-    },
-    {
-      title: 'TFG con Cátedra HP',
-      organizer: 'Universidad de Salamanca',
-      icon: '🎓'
-    }
-  ];
+  getLanguages() {
+    const isEs = this.lang() === 'es';
+    return [
+      { name: isEs ? 'Español' : 'Spanish', level: isEs ? 'Nativo' : 'Native', percentage: 100 },
+      { name: isEs ? 'Inglés' : 'English', level: 'B2 (52/100)', percentage: 60 }
+    ];
+  }
 
-  // Datos de Cursos Externos
-  courses = [
-    { name: 'Angular: De cero a experto', hours: '33h', platform: 'Udemy' },
-    // Puedes añadir más aquí
-  ];
+  getAwards() {
+    const isEs = this.lang() === 'es';
+    return [
+      {
+        title: isEs ? '1º Premio Hackathon IA' : '1st Place AI Hackathon',
+        organizer: isEs ? 'Viewnext Generativa' : 'Viewnext Generativa',
+        icon: '🏆'
+      },
+      {
+        title: isEs ? 'TFG con Cátedra HP' : 'TFG with HP Chair',
+        organizer: isEs ? 'Universidad de Salamanca' : 'University of Salamanca',
+        icon: '🎓'
+      }
+    ];
+  }
+
+  getCourses() {
+    const isEs = this.lang() === 'es';
+    return [
+      { name: isEs ? 'Angular: De cero a experto' : 'Angular: From zero to expert', hours: '33h', platform: 'Udemy' },
+    ];
+  }
 }

@@ -1,21 +1,44 @@
 import { Routes } from '@angular/router';
-import { PhotosPortfolio } from './pages/photos-portfolio/photos-portfolio';
-import { CurriculumPortfolio } from './pages/curriculum-portfolio/curriculum-portfolio';
 
+/**
+ * Rutas de la aplicación con lazy loading y optimizaciones
+ * - Lazy loading: Reduce el tamaño del bundle inicial
+ * - Data metadata: Mejora SEO y performance
+ * - preloadingStrategy: Mejora UX con precarga inteligente
+ */
 export const routes: Routes = [
-
-    {
-        path: 'softwareIng',
-        component: CurriculumPortfolio
+  {
+    path: 'softwareIng',
+    loadComponent: () =>
+      import('./pages/curriculum-portfolio/curriculum-portfolio').then(
+        (m) => m.CurriculumPortfolio
+      ),
+    data: {
+      title: 'Software Engineering Portfolio',
+      description: 'Curriculum and professional experience',
+      preload: true, // Alta prioridad de precarga
     },
-    {
-        path: 'photosPortfolio',
-        component: PhotosPortfolio
+  },
+  {
+    path: 'photosPortfolio',
+    loadComponent: () =>
+      import('./pages/photos-portfolio/photos-portfolio').then(
+        (m) => m.PhotosPortfolio
+      ),
+    data: {
+      title: 'Photos Portfolio',
+      description: 'Photography and visual portfolio',
+      preload: false, // Carga bajo demanda
     },
-    {
-        path: '',
-        redirectTo: 'softwareIng',
-        pathMatch: 'full'
-    }
-
+  },
+  {
+    path: '',
+    redirectTo: 'softwareIng',
+    pathMatch: 'full',
+  },
+  // Ruta wildcard (debe ser última)
+  {
+    path: '**',
+    redirectTo: 'softwareIng',
+  },
 ];

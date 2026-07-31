@@ -4,9 +4,9 @@
 
   <!-- Column 1: Work experience -->
   <div class="column">
-    <div class="title-section-white">Experiencia Laboral</div>
+    <h2 class="title-section-white">{{ lang() === 'es' ? 'Experiencia Laboral' : 'Work Experience' }}</h2>
 
-    <div class="timeline-item" *ngFor="let item of experiences">
+    <div class="timeline-item" *ngFor="let item of getExperiences()">
       <div class="timeline-date">{{ item.period }}</div>
 
       <div class="timeline-content">
@@ -26,9 +26,9 @@
 
   <!-- Column 2: Education -->
   <div class="column">
-    <div class="title-section-white">Educación</div>
+    <h2 class="title-section-white">{{ lang() === 'es' ? 'Educación' : 'Education' }}</h2>
 
-    @for (item of education; track $index) {
+    @for (item of getEducation(); track $index) {
       <div class="timeline-item">
         <div class="timeline-date">{{ item.period }}</div>
         <div class="timeline-content">
@@ -47,9 +47,9 @@
 
   <!-- Column 3: Volunteering -->
   <div class="column">
-    <div class="title-section-white">Voluntariado</div>
+    <h2 class="title-section-white">{{ lang() === 'es' ? 'Voluntariado' : 'Volunteering' }}</h2>
 
-    <div class="timeline-item" *ngFor="let item of volunteering">
+    <div class="timeline-item" *ngFor="let item of getVolunteering()">
       <div class="timeline-date">{{ item.period }}</div>
 
       <div class="timeline-content">

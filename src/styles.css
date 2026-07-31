@@ -125,28 +125,28 @@ html, body {
   }
 
   body.light-theme {
-    /* BACKGROUNDS - Light Mode */
-    --bg-primary: #f4f4f4;
-    --bg-secondary: #ffffff;
-    --bg-tertiary: #e8e8e8;
-    --bg-card: #fafafa;
-    --bg-navbar: rgba(255, 255, 255, 0.95);
+    /* BACKGROUNDS - Light Mode (más oscuro para mejor contraste) */
+    --bg-primary: #e0e0e0;
+    --bg-secondary: #f5f5f5;
+    --bg-tertiary: #c8c8c8;
+    --bg-card: #ebebeb;
+    --bg-navbar: rgba(245, 245, 245, 0.95);
 
     /* TEXT - Light Mode */
-    --text-primary: #333333;
-    --text-secondary: #666666;
-    --text-dark: #1a1a1a;
-    --text-light: #555555;
+    --text-primary: #1a1a1a;
+    --text-secondary: #444444;
+    --text-dark: #0d0d0d;
+    --text-light: #333333;
     --text-muted: #555555;
-    --text-soft: #777777;
+    --text-soft: #666666;
 
     /* BORDERS - Light Mode */
-    --border-color: #d1d5db;
-    --border-subtle: #e5e7eb;
-    --border-light: #f3f4f6;
-    --border-dark: #d1d5db;
-    --border-muted: #cbd5e1;
-    --border-strong: #9ca3af;
+    --border-color: #b0b0b0;
+    --border-subtle: #cccccc;
+    --border-light: #dcdcdc;
+    --border-dark: #999999;
+    --border-muted: #aaaaaa;
+    --border-strong: #888888;
 
     /* ACCENTS remain the same */
     --accent-blue: #1d4ed8;

@@ -1,22 +1,29 @@
-import { Component, ElementRef, HostListener, inject, Inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, inject, Inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from "@angular/router";
+import { currentLang, toggleLanguage as toggleLang } from '../../services/translation.service';
+import { ThemeService } from '../../services/theme.service';
+
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Navbar {
+  private readonly themeService = inject(ThemeService);
+
   ultimoScroll = 0;
   menuVisible = signal(true);
-  darkIconBool = signal(true);
   menuAbierto = signal(false);
-  currentLang = signal('ES');
 
-  constructor(@Inject(ElementRef) private eRef: ElementRef, @Inject(DOCUMENT) private document: Document) {
-    this.detectLanguage();
-  }
+  /** Fuente de verdad única: deriva del ThemeService, no de estado local duplicado. */
+  readonly isDark = this.themeService.isDark;
+
+  currentLang = currentLang;
+
+  constructor(@Inject(ElementRef) private eRef: ElementRef, @Inject(DOCUMENT) private document: Document) {}
 
   // Detectar clics en todo el documento
   @HostListener('document:click', ['$event'])
@@ -40,48 +47,11 @@ export class Navbar {
   }
 
   toggleTheme() {
-    const body = document.body;
-    const isDark = body.classList.contains('dark-theme');
-    this.darkIconBool.set(!isDark);
-
-    if (isDark) {
-      console.log('Cambiando a tema claro');
-      body.classList.remove('dark-theme');
-      body.classList.add('light-theme');
-    } else {
-      body.classList.remove('light-theme');
-      body.classList.add('dark-theme');
-    }
-  }
-
-  detectLanguage() {
-    // Si la URL contiene "/en/", estamos en inglés
-    if (this.document.location.href.includes('/en/')) {
-      this.currentLang.set('EN');
-    } else {
-      this.currentLang.set('ES');
-    }
+    this.themeService.toggle();
   }
 
   toggleLanguage() {
-    const currentUrl = this.document.location.href;
-    const pathName = this.document.location.pathname;
-
-    // LÓGICA DE REDIRECCIÓN
-    if (pathName.startsWith('/en')) {
-      // ESTAMOS EN INGLÉS -> VAMOS A ESPAÑOL
-      // Quitamos el '/en' de la URL.
-      // Ejemplo: localhost:4200/en/experiencia -> localhost:4200/experiencia
-      const newUrl = currentUrl.replace('/en', '');
-      this.document.location.href = newUrl;
-    } else {
-      // ESTAMOS EN ESPAÑOL -> VAMOS A INGLÉS
-      // Añadimos '/en' después del dominio.
-      // Ojo: En local esto fallará con ng serve (te lo explico abajo), pero en producción funcionará.
-      const origin = this.document.location.origin; // http://localhost:4200
-      const newUrl = origin + '/en' + pathName;
-      this.document.location.href = newUrl;
-    }
+    toggleLang();
   }
   
 }

@@ -5,13 +5,37 @@
     <mat-panel-description>{{ carrousel().description }}</mat-panel-description>
   </mat-expansion-panel-header>
 
-  <div class="row">
+  <div class="row" role="list" [attr.aria-label]="'Galería: ' + carrousel().name">
     @for (columna of columns(); track $index) {
       <div class="column">
-        @for (foto of columna; track foto.id) {
-          <img [src]="foto.image" [alt]="foto.title" loading="lazy" (click)="onPhotoClick(foto)" class="clickable-image" [style.view-transition-name]="'photo-' + foto.id">
+        @for (foto of columna; track foto.id; let isFirst = $first) {
+          <figure class="photo-item" role="listitem">
+            <button
+              type="button"
+              class="clickable-image-btn"
+              (click)="onPhotoClick(foto)"
+              [attr.aria-label]="'Ampliar foto: ' + foto.title"
+            >
+              <img
+                [src]="foto.thumbnail ?? foto.image"
+                [alt]="foto.title"
+                [loading]="isFirst && expansionPanelOpened() ? 'eager' : 'lazy'"
+                [attr.fetchpriority]="isFirst && expansionPanelOpened() ? 'high' : 'auto'"
+                decoding="async"
+                class="clickable-image"
+                [style.view-transition-name]="'photo-' + foto.id"
+                [style.aspect-ratio]="foto.width && foto.height ? (foto.width + ' / ' + foto.height) : null"
+              >
+            </button>
+          </figure>
         }
       </div>
     }
   </div>
+
+  @if (hasMore()) {
+    <button type="button" class="show-more-btn" (click)="showMore()">
+      Mostrar más ({{ remainingCount() }})
+    </button>
+  }
 </mat-expansion-panel>

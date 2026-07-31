@@ -1,11 +1,11 @@
-import { CarrouselItem } from "./CarouselItem";
+import { CarrouselItem, GroupId } from "./CarouselItem";
 
+/** Un álbum/colección de fotos agrupadas, mostrado como un panel expandible. */
 export interface Carrousel {
-
-    name: string;
-    description: string;
-    images: CarrouselItem[];
-
+    readonly id: GroupId;
+    readonly name: string;
+    readonly description: string;
+    readonly images: readonly CarrouselItem[];
 }
 
 

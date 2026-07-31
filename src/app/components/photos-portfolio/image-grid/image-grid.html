@@ -1,8 +1,10 @@
-<div class="row">
+<div class="row" role="list" aria-label="Galería de fotos">
   @for (columna of columns(); track $index) {
     <div class="column">
       @for (item of columna; track item.id) {
-        <img [src]="item.image" [alt]="item.title">
+        <figure class="photo-item" role="listitem">
+          <img [src]="item.image" [alt]="item.title" loading="lazy" decoding="async">
+        </figure>
       }
     </div>
   }

@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="es" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="5153062332069413197" datatype="html">
+        <source> Sobre Mí </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-me/about-me.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4651678644997887893" datatype="html">
+        <source> Soy un desarrollador FullStack con experiencia en Java, Spring Boot y Angular. Me apasiona crear soluciones tecnológicas eficientes y escalables. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-me/about-me.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3665867023744198717" datatype="html">
+        <source> Tengo habilidades en trabajo en equipo, resolución de problemas y una constante curiosidad por aprender nuevas tecnologías. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/about-me/about-me.html</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4917935583537338117" datatype="html">
+        <source>Otros Logros &amp; Formación</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.html</context>
+          <context context-type="linenumber">5,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1247263055408015665" datatype="html">
+        <source>🏆 Premios y Reconocimientos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2408565352595321686" datatype="html">
+        <source>🧑‍🎤 idiomas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5702954705680356752" datatype="html">
+        <source>🎓 Cursos y Certificaciones</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lang.spanish" datatype="html">
+        <source>Español</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lang.spanish.level" datatype="html">
+        <source>Nativo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lang.english" datatype="html">
+        <source>Inglés</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lang.english.level" datatype="html">
+        <source>B2 (52/100)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="award.hackathon" datatype="html">
+        <source>1º Premio Hackathon IA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="award.hackathon.org" datatype="html">
+        <source>Viewnext Generativa</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="award.tfg" datatype="html">
+        <source>TFG con Cátedra HP</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="award.tfg.org" datatype="html">
+        <source>Universidad de Salamanca</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="course.angular" datatype="html">
+        <source>Angular: De cero a experto</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/achievements/achievements.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="187187500641108332" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ section.titleType }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.html</context>
+          <context context-type="linenumber">17,18</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.html</context>
+          <context context-type="linenumber">40,41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.html</context>
+          <context context-type="linenumber">60,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="capabilites.technical" datatype="html">
+        <source>Habilidades Técnicas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="capabilites.technical.subtitle" datatype="html">
+        <source>Tecnologías clave que utilizo para desarrollar arquitecturas escalables y modernas.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="capabilites.soft" datatype="html">
+        <source>Habilidades Blandas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="capabilites.soft.subtitle" datatype="html">
+        <source>Cualidades personales que aporto para fomentar un entorno de trabajo colaborativo y eficiente.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skill.teamwork" datatype="html">
+        <source>Trabajo en Equipo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skill.problems" datatype="html">
+        <source>Resolución de Problemas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skill.communication" datatype="html">
+        <source>Comunicación Efectiva</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skill.learning" datatype="html">
+        <source>Aprendizaje Continuo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skill.adaptability" datatype="html">
+        <source>Adaptabilidad</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skill.time" datatype="html">
+        <source>Gestión del Tiempo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skill.critical" datatype="html">
+        <source>Pensamiento Crítico</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skill.detail" datatype="html">
+        <source>Atención al Detalle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="capabilites.methodologies" datatype="html">
+        <source>Metodologías y Herramientas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="capabilites.methodologies.subtitle" datatype="html">
+        <source>Flujos de trabajo y estándares que garantizan la calidad del código.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="methodology.cleanCode" datatype="html">
+        <source>Clean Code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="methodology.solid" datatype="html">
+        <source>Principios SOLID</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="methodology.responsive" datatype="html">
+        <source>Diseño Responsive</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/capabilites/capabilites.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8433768950518578342" datatype="html">
+        <source>Contacto</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/contact/contact.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/navbar/navbar.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3414416858317987776" datatype="html">
+        <source>¿Tienes un proyecto en mente?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/contact/contact.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6979305146700824234" datatype="html">
+        <source> Actualmente estoy disponible para colaborar en el desarrollo de arquitecturas escalables, ya sea construyendo APIs robustas con <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Spring Boot<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> o interfaces dinámicas con <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Angular<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/contact/contact.html</context>
+          <context context-type="linenumber">8,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3605548321839195606" datatype="html">
+        <source>Disponible para nuevas oportunidades</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/contact/contact.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4393454734576288796" datatype="html">
+        <source>Más sobre mí</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/contact/contact.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8447521218563253687" datatype="html">
+        <source> LinkedIn ↗ </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/contact/contact.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4098137726357501885" datatype="html">
+        <source> GitHub ↗ </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/contact/contact.html</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6501845192506782723" datatype="html">
+        <source> Escríbeme ↗ </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/contact/contact.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="640921561483508854" datatype="html">
+        <source>Experiencia Laboral</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6247950905185402673" datatype="html">
+        <source>Educación</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4943865135384413004" datatype="html">
+        <source>Voluntariado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.html</context>
+          <context context-type="linenumber">50,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.role1" datatype="html">
+        <source>Desarrollador FullStack</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.task1.1" datatype="html">
+        <source>Desarrollo backend robusto con Spring Boot 3 y Java 21.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.task1.2" datatype="html">
+        <source>Gestión y modelado de datos con PostgreSQL y MyBatis.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.task1.3" datatype="html">
+        <source>Control de versiones (Git) y automatización CI/CD.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.task1.4" datatype="html">
+        <source>Metodología Kanban para gestión eficiente de flujos.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.role2" datatype="html">
+        <source>Desarrollador FullStack (Prácticas)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.task2.1" datatype="html">
+        <source>Desarrollo de aplicaciones web con Angular 19 y Spring Boot.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.task2.2" datatype="html">
+        <source>Trabajo colaborativo en entorno ágil (Scrum, Dailys, Sprints).</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.task2.3" datatype="html">
+        <source>Administración de bases de datos relacionales (MySQL).</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.task2.4" datatype="html">
+        <source>Ciclo completo: desde diseño hasta despliegue.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.volunteer.role" datatype="html">
+        <source>Fotógrafo / Staff</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.volunteer.task1" datatype="html">
+        <source>Fotografía de eventos deportivos.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.volunteer.task2" datatype="html">
+        <source>Control de accesos y gestión de público.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.degree1" datatype="html">
+        <source>General</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.institution1" datatype="html">
+        <source>Autodidacta</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.detail1.1" datatype="html">
+        <source>Estudiando de forma autodidacta inglés para sacarme el B2/B1</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.detail1.2" datatype="html">
+        <source>Estudiando certificaciones de AWS (Cloud Practitioner de momento) para ampliar mis conocimientos en la nube.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.detail1.3" datatype="html">
+        <source>Mejorando mis habilidades en desarrollo de software a través de cursos online y proyectos personales. (Como puede ser el desarrollo de esta misma web)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.detail1.4" datatype="html">
+        <source>Estudiando la certificacion de Scrum Master para mejorar mis habilidades en gestión de proyectos ágiles.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.degree2" datatype="html">
+        <source>Ingeniería Informática</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.institution2" datatype="html">
+        <source>Universidad de Salamanca</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.detail2.1" datatype="html">
+        <source>Especialización en desarrollo de software y sistemas distribuidos.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.detail2.2" datatype="html">
+        <source>A partir de la universidad, he desarrollado una sólida base en programación, algoritmos y estructuras de datos, así como en gestión de proyectos y trabajo en equipo.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/experience/experience.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3565381981160060405" datatype="html">
+        <source>CopyRight © 2026 CVFR. All rights reserved. Diego de Castro Merillas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/footer/footer.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5626291113443319530" datatype="html">
+        <source>Ver Fotos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/footer/footer.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1926157928707021468" datatype="html">
+        <source>Inicio</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/navbar/navbar.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1965201638872152312" datatype="html">
+        <source>Sobre mí</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/navbar/navbar.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6375406069356559359" datatype="html">
+        <source>Capacidades</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/navbar/navbar.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4372869550976822540" datatype="html">
+        <source>Logros</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/navbar/navbar.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3839418929735297411" datatype="html">
+        <source>Experiencia</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/navbar/navbar.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

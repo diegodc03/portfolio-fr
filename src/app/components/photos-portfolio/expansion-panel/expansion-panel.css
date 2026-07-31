@@ -43,3 +43,24 @@
     max-width: 100%;
   }
 }
+
+.show-more-btn {
+  display: block;
+  margin: 16px auto 4px;
+  padding: 8px 20px;
+  border: 1px solid var(--border-color, #4b5563);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary, inherit);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.show-more-btn:hover {
+  background-color: var(--bg-tertiary, rgba(255, 255, 255, 0.08));
+}
+
+.show-more-btn:active {
+  transform: scale(0.97);
+}

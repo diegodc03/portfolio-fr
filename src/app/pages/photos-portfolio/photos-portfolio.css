@@ -2,7 +2,7 @@
    PHOTOS-PORTFOLIO PAGE — photos-portfolio.css
    ============================================================ */
 
-* { background-color: #fff; }
+/* * { background-color: #fff; } */
 
 /* --- FULL-SCREEN LAYOUT --- */
 .main-layout {
@@ -41,13 +41,13 @@
   font-weight: 300;
   letter-spacing: 2px;
   white-space: nowrap;
-  color: #111;
+  color: var(--text-dark);
 }
 
 .text-content h3 {
   margin: 6px 0 0;
   font-size: clamp(0.75rem, 1.5vw, 1.1rem);
-  color: #666;
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 4px;
 }
@@ -69,14 +69,14 @@
   gap: 6px;
   font-family: inherit;
   padding: 0;
-  color: #444;
+  color: var(--text-muted);
   transition: color 0.2s;
 
-  &:hover { color: #000; }
+  &:hover { color: var(--text-dark); }
 }
 
 .icon-btn {
-  color: #666;
+  color: var(--text-secondary);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -93,15 +93,15 @@
   }
 
   &:hover {
-    color: #000;
+    color: var(--text-dark);
     transform: scale(1.1);
-    background: #e0e0e0;
+    background: var(--bg-secondary);
   }
 }
 
 .text-accesories-content {
   font-size: clamp(0.75rem, 1.5vw, 1.1rem);
-  color: #666;
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 3px;
 }

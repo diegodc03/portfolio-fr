@@ -1,4 +1,4 @@
-import { Component, input, output, signal, OnInit, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, input, output, signal, OnInit, OnDestroy } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CarrouselItem } from '../../../pages/photos-portfolio/model/CarouselItem';
 
@@ -7,9 +7,10 @@ import { CarrouselItem } from '../../../pages/photos-portfolio/model/CarouselIte
   imports: [MatProgressSpinnerModule],
   templateUrl: './image-modal.html',
   styleUrl: './image-modal.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageModal implements OnInit, OnDestroy {
-  allPhotos = input.required<CarrouselItem[]>();
+  allPhotos = input.required<readonly CarrouselItem[]>();
   currentIndex = input.required<number>();
   indexChange = output<number>();
   close = output<void>();
@@ -17,7 +18,18 @@ export class ImageModal implements OnInit, OnDestroy {
   localIndex = signal(0);
   progress = signal(0);
   isPaused = signal(false);
-  private intervalId: any = null;
+
+  /** Tipado correcto del handle de `setInterval` en navegador (evita `any`). */
+  private intervalId: ReturnType<typeof setInterval> | null = null;
+
+  constructor() {
+    // Precarga la siguiente y anterior imagen a máxima resolución cada vez
+    // que cambia la foto activa, para que la navegación prev/next se sienta
+    // instantánea sin bloquear el hilo principal (usa el cache del navegador).
+    effect(() => {
+      this.preloadNeighbours(this.localIndex());
+    });
+  }
 
   ngOnInit() {
     this.localIndex.set(this.currentIndex());
@@ -27,8 +39,25 @@ export class ImageModal implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     document.body.classList.remove('modal-open');
-    if (this.intervalId) {
+    if (this.intervalId !== null) {
       clearInterval(this.intervalId);
+    }
+  }
+
+  /** Crea `Image()` "fantasma" para forzar al navegador a cachear las fotos vecinas. */
+  private preloadNeighbours(index: number): void {
+    if (typeof Image === 'undefined') return;
+
+    const photos = this.allPhotos();
+    if (photos.length === 0) return;
+
+    const nextIndex = (index + 1) % photos.length;
+    const prevIndex = (index - 1 + photos.length) % photos.length;
+
+    for (const target of [photos[nextIndex], photos[prevIndex]]) {
+      const preloader = new Image();
+      preloader.decoding = 'async';
+      preloader.src = target.image;
     }
   }
 

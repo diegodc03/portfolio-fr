@@ -1,25 +1,25 @@
-<nav class="navbar" [class.nav-hidden]="!menuVisible()">
-    <div class="logo">DIEGO</div>
+<nav class="navbar" [class.nav-hidden]="!menuVisible()" aria-label="Navegación principal">
+    <a class="logo" href="#inicio" (click)="irASeccion('inicio')">DIEGO</a>
 
-    <ul class="nav-links" [class.active]="menuAbierto()">
-        <li><a (click)="irASeccion('inicio')">Inicio</a></li>
-        <li><a (click)="irASeccion('sobre-mi')">Sobre mí</a></li>
-        <li><a (click)="irASeccion('capabilites')">Capacidades</a></li>
-        <li><a (click)="irASeccion('logros')">Logros</a></li>
-        <li><a (click)="irASeccion('experiencia')">Experiencia</a></li>
-        <li><a (click)="irASeccion('contacto')">Contacto</a></li>
+    <ul id="primary-navigation" class="nav-links" [class.active]="menuAbierto()">
+        <li><button type="button" class="nav-link-btn" (click)="irASeccion('inicio')">{{ currentLang() === 'es' ? 'Inicio' : 'Home' }}</button></li>
+        <li><button type="button" class="nav-link-btn" (click)="irASeccion('sobre-mi')">{{ currentLang() === 'es' ? 'Sobre mí' : 'About Me' }}</button></li>
+        <li><button type="button" class="nav-link-btn" (click)="irASeccion('capabilites')">{{ currentLang() === 'es' ? 'Capacidades' : 'Capabilities' }}</button></li>
+        <li><button type="button" class="nav-link-btn" (click)="irASeccion('logros')">{{ currentLang() === 'es' ? 'Logros' : 'Achievements' }}</button></li>
+        <li><button type="button" class="nav-link-btn" (click)="irASeccion('experiencia')">{{ currentLang() === 'es' ? 'Experiencia' : 'Experience' }}</button></li>
+        <li><button type="button" class="nav-link-btn" (click)="irASeccion('contacto')">{{ currentLang() === 'es' ? 'Contacto' : 'Contact' }}</button></li>
 
         <li class="mobile-only-actions">
             <hr class="menu-divider">
             <div class="settings-mobile">
-                <button class="icon-btn" routerLink="/photosPortfolio" (click)="toggleMenu()">
-                    <span class="material-symbols-outlined">camera_roll</span>
+                <button class="icon-btn" routerLink="/photosPortfolio" (click)="toggleMenu()" aria-label="Ver galería de fotos">
+                    <span class="material-symbols-outlined" aria-hidden="true">camera_roll</span>
                 </button>
-                <button class="icon-btn" (click)="toggleTheme()">
-                    {{ darkIconBool() ? '🌙' : '☀️' }}
+                <button class="icon-btn" (click)="toggleTheme()" [attr.aria-pressed]="isDark()" aria-label="Cambiar entre modo claro y oscuro">
+                    <span aria-hidden="true">{{ isDark() ? '🌙' : '☀️' }}</span>
                 </button>
-                <button class="icon-btn text-btn" (click)="toggleLanguage()">
-                    {{ currentLang() }}
+                <button class="icon-btn text-btn" (click)="toggleLanguage()" [attr.aria-label]="currentLang() === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'">
+                    {{ currentLang() === 'es' ? 'EN' : 'ES' }}
                 </button>
             </div>
         </li>
@@ -27,19 +27,19 @@
 
     <div class="nav-actions">
         <div class="settings desktop-only">
-            <button class="icon-btn text-btn" routerLink="/photosPortfolio" title="Fotografia">
-                <span class="material-symbols-outlined">camera_roll</span>
+            <button class="icon-btn text-btn" routerLink="/photosPortfolio" title="Fotografía" aria-label="Ver galería de fotos">
+                <span class="material-symbols-outlined" aria-hidden="true">camera_roll</span>
             </button>
-            <button class="icon-btn" title="Cambiar tema" (click)="toggleTheme()">
-                {{ darkIconBool() ? '🌙' : '☀️' }}
+            <button class="icon-btn" title="Cambiar tema" (click)="toggleTheme()" [attr.aria-pressed]="isDark()" aria-label="Cambiar entre modo claro y oscuro">
+                <span aria-hidden="true">{{ isDark() ? '🌙' : '☀️' }}</span>
             </button>
-            <button class="icon-btn text-btn" (click)="toggleLanguage()" title="Cambiar idioma">
-                {{ currentLang() }}
+            <button class="icon-btn text-btn" (click)="toggleLanguage()" [attr.aria-label]="currentLang() === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'" title="Cambiar idioma">
+                {{ currentLang() === 'es' ? 'EN' : 'ES' }}
             </button>
         </div>
-        
-        <div class="hamburger" (click)="toggleMenu()">
-            <span class="material-symbols-outlined">{{ menuAbierto() ? 'close' : 'menu' }}</span>
-        </div>
+
+        <button type="button" class="hamburger" (click)="toggleMenu()" [attr.aria-expanded]="menuAbierto()" aria-controls="primary-navigation" [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'">
+            <span class="material-symbols-outlined" aria-hidden="true">{{ menuAbierto() ? 'close' : 'menu' }}</span>
+        </button>
     </div>
 </nav>

@@ -25,7 +25,7 @@
 }
 
 .portfolio-link:hover {
-  color: #888;
+  color: var(--text-soft);
   text-decoration: underline;
 }
 

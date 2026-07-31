@@ -2,32 +2,258 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="es" target-language="en" datatype="plaintext" original="ng2.template">
     <body>
-      
+      <!-- About Me -->
       <trans-unit id="5153062332069413197" datatype="html">
         <source> Sobre Mí </source>
         <target> About Me </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/about-me/about-me.html</context>
-          <context context-type="linenumber">4</context>
-        </context-group>
       </trans-unit>
-
       <trans-unit id="4651678644997887893" datatype="html">
         <source> Soy un desarrollador FullStack con experiencia en Java, Spring Boot y Angular. Me apasiona crear soluciones tecnológicas eficientes y escalables. </source>
         <target> I am a FullStack developer with experience in Java, Spring Boot, and Angular. I am passionate about creating efficient and scalable technological solutions. </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/about-me/about-me.html</context>
-          <context context-type="linenumber">11,12</context>
-        </context-group>
       </trans-unit>
-
       <trans-unit id="3665867023744198717" datatype="html">
         <source> Tengo habilidades en trabajo en equipo, resolución de problemas y una constante curiosidad por aprender nuevas tecnologías. </source>
         <target> I have skills in teamwork, problem-solving, and a constant curiosity for learning new technologies. </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/about-me/about-me.html</context>
-          <context context-type="linenumber">15,16</context>
-        </context-group>
+      </trans-unit>
+
+      <!-- Navbar -->
+      <trans-unit id="navbar.inicio" datatype="html">
+        <source>Inicio</source>
+        <target>Home</target>
+      </trans-unit>
+      <trans-unit id="navbar.sobreMi" datatype="html">
+        <source>Sobre mí</source>
+        <target>About Me</target>
+      </trans-unit>
+      <trans-unit id="navbar.capacidades" datatype="html">
+        <source>Capacidades</source>
+        <target>Capabilities</target>
+      </trans-unit>
+      <trans-unit id="navbar.logros" datatype="html">
+        <source>Logros</source>
+        <target>Achievements</target>
+      </trans-unit>
+      <trans-unit id="navbar.experiencia" datatype="html">
+        <source>Experiencia</source>
+        <target>Experience</target>
+      </trans-unit>
+      <trans-unit id="navbar.contacto" datatype="html">
+        <source>Contacto</source>
+        <target>Contact</target>
+      </trans-unit>
+
+      <!-- Achievements -->
+      <trans-unit id="4917935583537338117" datatype="html">
+        <source>Otros Logros &amp; Formación</source>
+        <target>Other Achievements &amp; Training</target>
+      </trans-unit>
+      <trans-unit id="1247263055408015665" datatype="html">
+        <source>🏆 Premios y Reconocimientos</source>
+        <target>🏆 Awards and Recognitions</target>
+      </trans-unit>
+      <trans-unit id="2408565352595321686" datatype="html">
+        <source>🧑‍🎤 idiomas</source>
+        <target>🧑‍🎤 Languages</target>
+      </trans-unit>
+      <trans-unit id="5702954705680356752" datatype="html">
+        <source>🎓 Cursos y Certificaciones</source>
+        <target>🎓 Courses and Certifications</target>
+      </trans-unit>
+      <trans-unit id="lang.spanish" datatype="html">
+        <source>Español</source>
+        <target>Spanish</target>
+      </trans-unit>
+      <trans-unit id="lang.spanish.level" datatype="html">
+        <source>Nativo</source>
+        <target>Native</target>
+      </trans-unit>
+      <trans-unit id="lang.english" datatype="html">
+        <source>Inglés</source>
+        <target>English</target>
+      </trans-unit>
+      <trans-unit id="lang.english.level" datatype="html">
+        <source>B2 (52/100)</source>
+        <target>B2 (52/100)</target>
+      </trans-unit>
+      <trans-unit id="award.hackathon" datatype="html">
+        <source>1º Premio Hackathon IA</source>
+        <target>1st Place AI Hackathon</target>
+      </trans-unit>
+      <trans-unit id="award.hackathon.org" datatype="html">
+        <source>Viewnext Generativa</source>
+        <target>Viewnext Generativa</target>
+      </trans-unit>
+      <trans-unit id="award.tfg" datatype="html">
+        <source>TFG con Cátedra HP</source>
+        <target>TFG with HP Chair</target>
+      </trans-unit>
+      <trans-unit id="award.tfg.org" datatype="html">
+        <source>Universidad de Salamanca</source>
+        <target>University of Salamanca</target>
+      </trans-unit>
+      <trans-unit id="course.angular" datatype="html">
+        <source>Angular: De cero a experto</source>
+        <target>Angular: From zero to expert</target>
+      </trans-unit>
+
+      <!-- Capabilites -->
+      <trans-unit id="capabilites.technical" datatype="html">
+        <source>Habilidades Técnicas</source>
+        <target>Technical Skills</target>
+      </trans-unit>
+      <trans-unit id="capabilites.technical.subtitle" datatype="html">
+        <source>Tecnologías clave que utilizo para desarrollar arquitecturas escalables y modernas.</source>
+        <target>Key technologies I use to develop scalable and modern architectures.</target>
+      </trans-unit>
+      <trans-unit id="capabilites.soft" datatype="html">
+        <source>Habilidades Blandas</source>
+        <target>Soft Skills</target>
+      </trans-unit>
+      <trans-unit id="capabilites.soft.subtitle" datatype="html">
+        <source>Cualidades personales que aporto para fomentar un entorno de trabajo colaborativo y eficiente.</source>
+        <target>Personal qualities I bring to foster a collaborative and efficient work environment.</target>
+      </trans-unit>
+      <trans-unit id="capabilites.methodologies" datatype="html">
+        <source>Metodologías y Herramientas</source>
+        <target>Methodologies and Tools</target>
+      </trans-unit>
+      <trans-unit id="capabilites.methodologies.subtitle" datatype="html">
+        <source>Flujos de trabajo y estándares que garantizan la calidad del código.</source>
+        <target>Workflows and standards that ensure code quality.</target>
+      </trans-unit>
+      <trans-unit id="skill.teamwork" datatype="html">
+        <source>Trabajo en Equipo</source>
+        <target>Teamwork</target>
+      </trans-unit>
+      <trans-unit id="skill.problems" datatype="html">
+        <source>Resolución de Problemas</source>
+        <target>Problem Solving</target>
+      </trans-unit>
+      <trans-unit id="skill.communication" datatype="html">
+        <source>Comunicación Efectiva</source>
+        <target>Effective Communication</target>
+      </trans-unit>
+      <trans-unit id="skill.learning" datatype="html">
+        <source>Aprendizaje Continuo</source>
+        <target>Continuous Learning</target>
+      </trans-unit>
+      <trans-unit id="skill.adaptability" datatype="html">
+        <source>Adaptabilidad</target>
+        <target>Adaptability</target>
+      </trans-unit>
+      <trans-unit id="skill.time" datatype="html">
+        <source>Gestión del Tiempo</source>
+        <target>Time Management</target>
+      </trans-unit>
+      <trans-unit id="skill.critical" datatype="html">
+        <source>Pensamiento Crítico</source>
+        <target>Critical Thinking</target>
+      </trans-unit>
+      <trans-unit id="skill.detail" datatype="html">
+        <source>Atención al Detalle</source>
+        <target>Attention to Detail</target>
+      </trans-unit>
+      <trans-unit id="methodology.cleanCode" datatype="html">
+        <source>Clean Code</source>
+        <target>Clean Code</target>
+      </trans-unit>
+      <trans-unit id="methodology.solid" datatype="html">
+        <source>Principios SOLID</source>
+        <target>SOLID Principles</target>
+      </trans-unit>
+      <trans-unit id="methodology.responsive" datatype="html">
+        <source>Diseño Responsive</source>
+        <target>Responsive Design</target>
+      </trans-unit>
+
+      <!-- Experience -->
+      <trans-unit id="experience.work" datatype="html">
+        <source>Experiencia Laboral</source>
+        <target>Work Experience</target>
+      </trans-unit>
+      <trans-unit id="experience.education" datatype="html">
+        <source>Educación</source>
+        <target>Education</target>
+      </trans-unit>
+      <trans-unit id="experience.volunteering" datatype="html">
+        <source>Voluntariado</source>
+        <target>Volunteering</target>
+      </trans-unit>
+      <trans-unit id="experience.role1" datatype="html">
+        <source>Desarrollador FullStack</source>
+        <target>FullStack Developer</target>
+      </trans-unit>
+      <trans-unit id="experience.role2" datatype="html">
+        <source>Desarrollador FullStack (Prácticas)</source>
+        <target>FullStack Developer (Internship)</target>
+      </trans-unit>
+      <trans-unit id="experience.volunteer.role" datatype="html">
+        <source>Fotógrafo / Staff</source>
+        <target>Photographer / Staff</target>
+      </trans-unit>
+      <trans-unit id="experience.volunteer.task1" datatype="html">
+        <source>Fotografía de eventos deportivos.</source>
+        <target>Sports events photography.</target>
+      </trans-unit>
+      <trans-unit id="experience.volunteer.task2" datatype="html">
+        <source>Control de accesos y gestión de público.</source>
+        <target>Access control and crowd management.</target>
+      </trans-unit>
+      <trans-unit id="education.degree1" datatype="html">
+        <source>General</source>
+        <target>General</target>
+      </trans-unit>
+      <trans-unit id="education.institution1" datatype="html">
+        <source>Autodidacta</source>
+        <target>Self-taught</target>
+      </trans-unit>
+      <trans-unit id="education.degree2" datatype="html">
+        <source>Ingeniería Informática</source>
+        <target>Computer Science Engineering</target>
+      </trans-unit>
+      <trans-unit id="education.institution2" datatype="html">
+        <source>Universidad de Salamanca</source>
+        <target>University of Salamanca</target>
+      </trans-unit>
+
+      <!-- Contact -->
+      <trans-unit id="contact.title" datatype="html">
+        <source>Contacto</source>
+        <target>Contact</target>
+      </trans-unit>
+      <trans-unit id="contact.question" datatype="html">
+        <source>¿Tienes un proyecto en mente?</source>
+        <target>Do you have a project in mind?</target>
+      </trans-unit>
+      <trans-unit id="contact.available" datatype="html">
+        <source>Disponible para nuevas oportunidades</source>
+        <target>Available for new opportunities</target>
+      </trans-unit>
+      <trans-unit id="contact.aboutMe" datatype="html">
+        <source>Más sobre mí</source>
+        <target>More about me</target>
+      </trans-unit>
+      <trans-unit id="contact.linkedin" datatype="html">
+        <source>LinkedIn ↗</source>
+        <target>LinkedIn ↗</target>
+      </trans-unit>
+      <trans-unit id="contact.github" datatype="html">
+        <source>GitHub ↗</source>
+        <target>GitHub ↗</target>
+      </trans-unit>
+      <trans-unit id="contact.emailMe" datatype="html">
+        <source>Escríbeme ↗</source>
+        <target>Write to me ↗</target>
+      </trans-unit>
+
+      <!-- Footer -->
+      <trans-unit id="footer.copyright" datatype="html">
+        <source>CopyRight © 2026 CVFR. All rights reserved. Diego de Castro Merillas</source>
+        <target>CopyRight © 2026 CVFR. All rights reserved. Diego de Castro Merillas</target>
+      </trans-unit>
+      <trans-unit id="footer.viewPhotos" datatype="html">
+        <source>Ver Fotos</source>
+        <target>View Photos</target>
       </trans-unit>
 
     </body>

@@ -1,12 +1,11 @@
 <section class="section-general section-background-light">
    
     <div class="parent">
-        <div class="title-section-white">Contacto</div>
+        <h2 class="title-section-white">{{ lang() === 'es' ? 'Contacto' : 'Contact' }}</h2>
         <div class="div2 contact-card">
-            <h3>¿Tienes un proyecto en mente?</h3>
+            <h3>{{ lang() === 'es' ? '¿Tienes un proyecto en mente?' : 'Do you have a project in mind?' }}</h3>
             <p>
-                Actualmente estoy disponible para colaborar en el desarrollo de arquitecturas escalables, 
-                ya sea construyendo APIs robustas con <strong>Spring Boot</strong> o interfaces dinámicas con <strong>Angular</strong>.
+                {{ lang() === 'es' ? 'Actualmente estoy disponible para colaborar en el desarrollo de arquitecturas escalables, ya sea construyendo APIs robustas con Spring Boot o interfaces dinámicas con Angular.' : 'I am currently available to collaborate on developing scalable architectures, either building robust APIs with Spring Boot or dynamic interfaces with Angular.' }}
             </p>
             
             <a href="mailto:diegodecm03@gmail.com" class="email-link">
@@ -15,21 +14,21 @@
 
             <div class="status-indicator">
                 <span class="dot"></span>
-                <span>Disponible para nuevas oportunidades</span>
+                <span>{{ lang() === 'es' ? 'Disponible para nuevas oportunidades' : 'Available for new opportunities' }}</span>
             </div>
         </div>
         <div class="div3 social-links">
-            <h4 class="title-section-white">Más sobre mí</h4>
+            <h3 class="title-section-white">{{ lang() === 'es' ? 'Más sobre mí' : 'More about me' }}</h3>
             
             <div class="links-grid">
                 <a class="contact-link-card contact-linkedin" href="https://www.linkedin.com/in/diegodcm" target="_blank" rel="noopener noreferrer">
-                    LinkedIn ↗
+                    {{ lang() === 'es' ? 'LinkedIn ↗' : 'LinkedIn ↗' }}
                 </a>
                 <a class="contact-link-card contact-github" href="https://github.com/diegodc03" target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
+                    {{ lang() === 'es' ? 'GitHub ↗' : 'GitHub ↗' }}
                 </a>
                 <a class="contact-link-card contact-email" href="mailto:diegodecm03@gmail.com?">
-                    Escríbeme ↗
+                    {{ lang() === 'es' ? 'Escríbeme ↗' : 'Write to me ↗' }}
                 </a>
             </div>
     

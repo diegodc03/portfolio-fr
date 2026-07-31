@@ -1,9 +1,9 @@
 <section class="skills-section section-background-dark">
   
-  @for (section of skillSections; track section.titleType) {
+  @for (section of getSkillSections(); track section.titleType) {
     <div class="sections-container">
         <div class="header-block">
-            <div class="title-section-white">{{ section.titleType }}</div>
+            <h3 class="title-section-white">{{ section.titleType }}</h3>
             <p class="subtitle">{{ section.subtitleType }}</p>
         </div>
 
