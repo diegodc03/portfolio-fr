@@ -39,7 +39,7 @@
         </div>
 
         <button type="button" class="hamburger" (click)="toggleMenu()" [attr.aria-expanded]="menuAbierto()" aria-controls="primary-navigation" [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'">
-            <span class="material-symbols-outlined" aria-hidden="true">{{ menuAbierto() ? 'close' : 'menu' }}</span>
+            <span class="hamburger-icon" [class.is-open]="menuAbierto()" aria-hidden="true"></span>
         </button>
     </div>
 </nav>

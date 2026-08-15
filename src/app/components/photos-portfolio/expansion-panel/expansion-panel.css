@@ -18,6 +18,22 @@
   width: 100%;
 }
 
+.photo-item {
+  margin: 0;
+}
+
+.clickable-image-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .clickable-image {
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;

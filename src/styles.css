@@ -6,7 +6,21 @@ html, body {
   width: 100%;
 }
 
-  
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 10px 16px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
 
 /* En el CSS del componente padre (donde está el <main>) */
 .main, .content, .left-side {
@@ -49,6 +63,14 @@ html, body {
   margin-bottom: 40px; /* Separación con la línea de tiempo */
   border-bottom: 1px solid var(--border-color); /* Una línea sutil debajo del título */
   padding-bottom: 10px;
+}
+
+/* --text-light no da contraste suficiente sobre --bg-tertiary en modo oscuro
+   (usado por section-background-light en about-me y contact); --text-dark da
+   buen contraste en ambos temas, así que no depende de la clase de tema
+   (evita parpadeo de texto ilegible antes de que ThemeService aplique la clase) */
+.section-background-light .title-section-white {
+  color: var(--text-dark);
 }
 
 
