@@ -1,9 +1,5 @@
 
 
-@if (selectedPhotoIndex() !== null) {
-  <div class="modal-backdrop"></div>
-}
-
 <mat-accordion multi>
   @for (item of carrouselsAgrupados(); track item.name; let isFirst = $first) {
     <app-expansion-panel 
@@ -17,6 +13,7 @@
   <app-image-modal
     [allPhotos]="allPhotos()"
     [currentIndex]="selectedPhotoIndex()!"
+    [origen]="origen()"
     (indexChange)="onIndexChange($event)"
     (close)="closeModal()" />
 }

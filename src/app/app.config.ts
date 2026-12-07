@@ -4,6 +4,7 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import {
+  ActivatedRouteSnapshot,
   provideRouter,
   withViewTransitions,
 } from '@angular/router';
@@ -12,13 +13,19 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { routes } from './app.routes';
 import { CustomPreloadingStrategy } from './strategies/custom-preloading.strategy';
 
+/** Ruta de la hoja activa de un snapshot raíz. */
+function leafPath(snapshot: ActivatedRouteSnapshot): string {
+  let node = snapshot;
+  while (node.firstChild) node = node.firstChild;
+  return node.routeConfig?.path ?? '';
+}
+
 /**
  * Configuración de la aplicación Angular
- * Optimizaciones implementadas:
- * - Custom Preloading Strategy: Precarga inteligente basada en data.preload
- * - Event Coalescing: Agrupa eventos para mejor performance
- * - View Transitions: Animaciones suaves (nativas del navegador)
- * - fetch API: Alternativa moderna a XMLHttpRequest
+ * - Custom Preloading Strategy: precarga basada en data.preload
+ * - Event Coalescing: agrupa eventos
+ * - View Transitions: transición propia entre CV y galería (ADR-0004)
+ * - fetch API
  */
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -26,23 +33,22 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(
       routes,
-      // Transiciones de vista para mejor UX
       withViewTransitions({
-        onViewTransitionCreated: ({ transition, from, to }) => {
-          // Optimización: deshabilitar animaciones en conexiones lentas
-          if (
-            typeof navigator !== 'undefined' &&
-            'connection' in navigator &&
-            (navigator as any).connection?.effectiveType === '3g'
-          ) {
-            transition?.skipTransition?.();
+        skipInitialTransition: true,
+        onViewTransitionCreated: ({ transition, to }) => {
+          if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            transition.skipTransition();
+            return;
           }
+          const root = document.documentElement;
+          const name = leafPath(to) === 'photosPortfolio' ? 'vt-to-photos' : 'vt-to-cv';
+          root.classList.add(name);
+          const clean = () => root.classList.remove(name);
+          transition.finished.then(clean, clean);
         },
       })
     ),
-    // Custom preloading strategy
     CustomPreloadingStrategy,
-    // HTTP client con fetch API (mejor para mobile)
     provideHttpClient(withFetch()),
   ],
 };

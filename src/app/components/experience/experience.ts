@@ -1,6 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  NgZone,
+} from '@angular/core';
 import { currentLang } from '../../services/translation.service';
+import { MotionPreferenceService } from '../../services/motion-preference.service';
+import { Reveal } from '../../shared/reveal/reveal.directive';
 
 interface ExperienceDto {
   period: string;
@@ -12,12 +21,74 @@ interface ExperienceDto {
 
 @Component({
   selector: 'app-experience',
-  imports: [CommonModule],
+  imports: [Reveal],
   templateUrl: './experience.html',
   styleUrl: './experience.css',
 })
 export class Experience {
   lang = currentLang;
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly zone = inject(NgZone);
+  private readonly motion = inject(MotionPreferenceService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  /** Laboral, educación y voluntariado como capítulos seguidos. */
+  readonly chapters = computed(() => {
+    const es = this.lang() === 'es';
+    return [
+      { title: es ? 'Experiencia Laboral' : 'Work Experience', items: this.getExperiences() },
+      {
+        title: es ? 'Educación' : 'Education',
+        items: this.getEducation().map((item): ExperienceDto => ({
+          period: item.period,
+          role: item.institution,
+          company: item.degree,
+          tasks: item.details,
+        })),
+      },
+      { title: es ? 'Voluntariado' : 'Volunteering', items: this.getVolunteering() },
+    ];
+  });
+
+  constructor() {
+    afterNextRender(() => this.setupProgressFallback());
+  }
+
+  /** Año grande que queda fijado junto a cada entrada. */
+  startYear(period: string): string {
+    return period.split(' - ')[0];
+  }
+
+  /**
+   * Sin `animation-timeline` (ADR-0002) el progreso se calcula en rAF, fuera de la zona.
+   * Solo se lee el scroll: nunca se cancela ni se captura.
+   */
+  private setupProgressFallback(): void {
+    if (globalThis.CSS?.supports?.('animation-timeline: view()') || this.motion.reduced()) return;
+
+    this.zone.runOutsideAngular(() => {
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const rect = this.host.getBoundingClientRect();
+        const travel = Math.max(1, rect.height - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, -rect.top / travel));
+        this.host.style.setProperty('--progress', progress.toFixed(4));
+      };
+      const schedule = () => {
+        frame ||= requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      update();
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+        cancelAnimationFrame(frame);
+      });
+    });
+  }
 
   getExperiences(): ExperienceDto[] {
     const isEs = this.lang() === 'es';

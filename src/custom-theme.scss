@@ -1,9 +1,4 @@
-
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+// Angular Material consume los tokens de design/tokens.css
 @use '@angular/material' as mat;
 
 html {
@@ -12,24 +7,29 @@ html {
       primary: mat.$azure-palette,
       tertiary: mat.$blue-palette,
     ),
-    typography: Roboto,
+    typography: 'Instrument Sans',
     density: 0,
   ));
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
   margin: 0;
+
+  --mat-sys-surface: var(--color-fondo);
+  --mat-sys-on-surface: var(--color-texto);
+  --mat-sys-on-surface-variant: var(--color-texto-suave);
+  --mat-sys-primary: var(--color-acento);
+  --mat-sys-outline: var(--color-borde);
+
+  --mat-expansion-container-background-color: var(--color-fondo);
+  --mat-expansion-container-text-color: var(--color-texto);
+  --mat-expansion-header-text-color: var(--color-texto);
+  --mat-expansion-header-description-color: var(--color-texto-suave);
+  --mat-expansion-header-indicator-color: var(--color-acento);
+  --mat-expansion-header-hover-state-layer-color: var(--color-acento-suave);
+  --mat-expansion-header-focus-state-layer-color: var(--color-acento-suave);
+  --mat-expansion-actions-divider-color: var(--color-borde);
+  --mat-expansion-container-shape: 0;
+  --mat-expansion-header-text-font: var(--fuente-titulo);
+  --mat-expansion-header-text-size: var(--texto-xl);
 }

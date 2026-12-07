@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { currentLang } from '../../services/translation.service';
+import { Reveal } from '../../shared/reveal/reveal.directive';
 
 @Component({
   selector: 'app-achievements',
-  imports: [CommonModule],
+  imports: [CommonModule, Reveal],
   templateUrl: './achievements.html',
   styleUrl: './achievements.css',
 })

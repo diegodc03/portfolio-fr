@@ -1,31 +1,54 @@
 <div
-  class="modal-overlay"
-  (click)="onOverlayClick($event)"
-  [style.view-transition-name]="'modal-' + allPhotos()[localIndex()].id"
+  class="modal dark-theme"
   role="dialog"
   aria-modal="true"
-  [attr.aria-label]="'Visor de fotos: ' + allPhotos()[localIndex()].title"
+  [attr.aria-label]="(lang() === 'es' ? 'Visor de fotos: ' : 'Photo viewer: ') + allPhotos()[localIndex()].title"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
 >
-  <button class="close-btn" (click)="onClose()" aria-label="Cerrar visor de fotos">
-    <span aria-hidden="true">&times;</span>
-  </button>
+  <div #marco class="marco">
+    <div class="fondo" (click)="onClose()"></div>
 
-  <button class="nav-btn prev" (click)="prev()" [disabled]="localIndex() === 0" aria-label="Foto anterior">
-    <span aria-hidden="true">&#10094;</span>
-  </button>
+    <button type="button" class="control cerrar" (click)="onClose()" [attr.aria-label]="lang() === 'es' ? 'Cerrar visor de fotos' : 'Close photo viewer'">
+      <span aria-hidden="true">&times;</span>
+    </button>
 
-  <div class="image-container">
-    <img
-      [src]="allPhotos()[localIndex()].image"
-      [alt]="allPhotos()[localIndex()].title"
-      decoding="async"
-      fetchpriority="high"
-    >
+    <button type="button" class="control anterior" (click)="prev()" [disabled]="localIndex() === 0" [attr.aria-label]="lang() === 'es' ? 'Foto anterior' : 'Previous photo'">
+      <span aria-hidden="true">&#8592;</span>
+    </button>
+
+    <button type="button" class="control siguiente" (click)="next()" [disabled]="localIndex() === allPhotos().length - 1" [attr.aria-label]="lang() === 'es' ? 'Foto siguiente' : 'Next photo'">
+      <span aria-hidden="true">&#8594;</span>
+    </button>
+
+    <div class="pie mono">
+      @if (!movimientoReducido()) {
+        <button type="button" class="boton" (click)="alternarReproduccion()" [attr.aria-pressed]="reproduciendo()">
+          {{ reproduciendo() ? (lang() === 'es' ? 'Pausar' : 'Pause') : (lang() === 'es' ? 'Reproducir' : 'Play') }}
+        </button>
+      }
+      <span aria-live="polite">{{ localIndex() + 1 }} / {{ allPhotos().length }}</span>
+    </div>
+
+    @if (reproduciendo()) {
+      <!-- La barra se recrea con cada foto; al terminar su animación se pasa a la siguiente -->
+      @for (i of [localIndex()]; track i) {
+        <div class="progreso" [class.parada]="enPausa()" (animationend)="next()"></div>
+      }
+    }
   </div>
 
-  <button class="nav-btn next" (click)="next()" [disabled]="localIndex() === allPhotos().length - 1" aria-label="Foto siguiente">
-    <span aria-hidden="true">&#10095;</span>
-  </button>
-
-  <div class="counter" aria-live="polite">{{ localIndex() + 1 }} / {{ allPhotos().length }}</div>
+  <div class="escena">
+    <img
+      #foto
+      class="foto"
+      [src]="allPhotos()[localIndex()].image"
+      [alt]="allPhotos()[localIndex()].title"
+      draggable="false"
+      decoding="async"
+      fetchpriority="high"
+      (mouseenter)="enPausa.set(true)"
+      (mouseleave)="enPausa.set(false)"
+    >
+  </div>
 </div>

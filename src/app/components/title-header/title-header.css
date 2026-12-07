@@ -1,77 +1,97 @@
-/* ============================================================
-   TITLE-HEADER COMPONENT — title-header.css
-   ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
-
-/* --- HERO CONTAINER --- */
-.hero-container {
+.hero {
   min-height: 100vh;
-  width: 100%;
-  color: var(--text-primary-title);
+  align-content: center;
+  row-gap: var(--esp-8);
+  padding-block: calc(var(--alto-navbar) + var(--esp-8)) var(--esp-12);
+}
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+h1 {
+  font-size: var(--texto-hero);
+  line-height: 0.95;
+}
 
+.linea {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.12em 0;
+  margin-bottom: -0.08em;
+}
+
+.linea > span {
+  display: block;
+  animation: subir-linea var(--duracion-lenta) var(--curva-salida) both;
+}
+
+.apellido { font-style: italic; }
+.apellido > span { animation-delay: var(--escalonado); }
+
+.rol {
+  margin-top: var(--esp-6);
+  font-size: var(--texto-xl);
+  color: var(--color-texto-suave);
+  animation: subir-corto var(--duracion-hero-texto) var(--curva-salida) 200ms both;
+}
+
+.ficha { margin: var(--esp-8) 0 0; max-width: 34rem; }
+
+.fila {
   position: relative;
-  box-sizing: border-box;
-  padding: 0 6%;      /* responsive side padding, was fixed 20px */
-  overflow: hidden;   /* prevent any child from escaping */
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--esp-4);
+  padding-block: var(--esp-3);
+  animation: subir-corto var(--duracion-hero-texto) var(--curva-salida) 200ms both;
 }
 
-/* Background image with overlay */
-.image-container {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
-    url("/foto.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+.fila::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--borde-ancho);
+  background: var(--color-borde);
+  transform-origin: left;
+  animation: dibujar-regla var(--duracion-lenta) var(--curva-salida) calc(200ms + var(--i) * var(--escalonado)) both;
 }
 
-/* --- TAGLINE --- */
-.intro-tagline {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: clamp(0.9rem, 2.5vw, 1.6rem);  /* fluid, was fixed 2vw */
-  line-height: 1.5;
-  margin-bottom: -16px;
-  z-index: 10;
-  padding-left: 4px;
-  color: var(--gray-400);
-}
+dt { color: var(--color-texto-suave); }
+dd { margin: 0; }
 
-/* --- HERO TEXT --- */
-.hero-text h1 {
-  font-family: 'Archivo Black', sans-serif;
-  text-transform: uppercase;
-  font-weight: 900;
-  line-height: 0.9;
+.retrato {
+  position: relative;
   margin: 0;
-
-  display: flex;
-  flex-direction: column;   /* stacked by default */
-  align-items: flex-start;
-
-  /* Fluid scale: 10vw on mobile → capped at ~120px on wide screens */
-  font-size: clamp(3rem, 14vw, 9rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
 }
 
-/* Desktop: side by side */
-@media (min-width: 1024px) {
-  .hero-text h1 {
-    flex-direction: row;
-    gap: 0.25em;
-    font-size: clamp(4rem, 8vw, 9rem);
-  }
+.retrato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation: asentar-foto var(--duracion-telon) var(--curva-salida) 100ms both;
 }
 
-/* Ensure names never overflow on very small screens */
-@media (max-width: 400px) {
-  .hero-text h1 {
-    font-size: clamp(2.4rem, 12vw, 4rem);
-  }
+/* Telón del color del fondo que se recoge hacia abajo */
+.retrato::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-fondo);
+  transform-origin: bottom;
+  animation: levantar-telon var(--duracion-telon) var(--curva-entrada-salida) 100ms both;
+}
 
-  .intro-tagline {
-    font-size: 0.85rem;
-  }
+@media (min-width: 900px) {
+  .texto { grid-column: 1 / 9; align-self: end; }
+  .retrato { grid-column: 9 / -1; align-self: end; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: clamp(2.75rem, 15vw, 4rem); }
+  .fila { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linea > span { animation-name: aparecer; }
+  .retrato::after { display: none; }
 }

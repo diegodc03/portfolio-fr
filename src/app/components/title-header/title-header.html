@@ -1,13 +1,30 @@
-<header class="hero-container image-container" role="banner">
+<header class="hero contenedor">
+  <div class="texto">
+    <h1>
+      <span class="linea"><span>{{ titleName }} </span></span>
+      <span class="linea apellido"><span>{{ titleSurname }}</span></span>
+    </h1>
 
-    <div class="hero-text">
-        <h1>
-            <span class="first-name">{{ titleName }}</span>
-            <span class="last-name">{{ titleSurname }}</span>
-        </h1>
-    </div>
+    <p class="rol">{{ tagline() }}</p>
 
-    <p class="intro-tagline">
-        Ingeniero Informático
-    </p>
+    <dl class="ficha mono">
+      @for (fact of facts(); track $index) {
+        <div class="fila" [style.--i]="$index">
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  <figure class="retrato">
+    <img
+      src="Photo_DiegoDeCastroMerillas.jpg"
+      [alt]="lang() === 'es' ? 'Retrato de Diego de Castro Merillas' : 'Portrait of Diego de Castro Merillas'"
+      width="1280"
+      height="1600"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </figure>
 </header>

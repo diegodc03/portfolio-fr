@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Footer } from "../../components/footer/footer";
 import { Contact } from "../../components/contact/contact";
 import { Experience } from "../../components/experience/experience";
@@ -15,25 +15,6 @@ import { Navbar } from "../../components/navbar/navbar";
   styleUrl: './curriculum-portfolio.css',
   standalone: true
 })
-export class CurriculumPortfolio implements AfterViewInit {
-  
+export class CurriculumPortfolio {
   protected readonly title = signal('Currículum Vitae');
-
-  ngAfterViewInit() {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          // Cuando el elemento entra en pantalla, añadimos la clase 'show-element'
-          entry.target.classList.add('show-element');
-          
-        } else {
-            entry.target.classList.remove('show-element');
-        }
-      });
-    });
-
-    // Seleccionamos todos los elementos ocultos
-    const hiddenElements = document.querySelectorAll('.hidden-element');
-    hiddenElements.forEach((el) => observer.observe(el));
-  }
 }

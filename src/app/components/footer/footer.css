@@ -1,42 +1,15 @@
-/* ============================================================
-   FOOTER COMPONENT — footer.css
-   ============================================================ */
-
-.footer-app {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  text-align: center;
-  padding: 14px 16px;
-  font-size: 0.88rem;
-
+.fila {
   display: flex;
-  flex-wrap: wrap;           /* wraps on narrow screens */
-  justify-content: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: 4px;
+  gap: var(--esp-3);
+  padding-block: var(--esp-6);
+  border-top: var(--borde-ancho) solid var(--color-borde);
+  color: var(--color-texto-suave);
 }
 
-.portfolio-link {
-  color: var(--text-primary);
-  text-decoration: none;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.portfolio-link:hover {
-  color: var(--text-soft);
-  text-decoration: underline;
-}
-
-.separator {
-  margin: 0 4px;
-  opacity: 0.4;
-}
-
-@media (max-width: 480px) {
-  .footer-app {
-    font-size: 0.78rem;
-    padding: 12px 10px;
-  }
+.enlace {
+  min-height: 24px;
+  color: var(--color-texto);
 }

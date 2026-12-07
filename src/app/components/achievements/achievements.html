@@ -1,67 +1,46 @@
-<section class="section-general">
-  
-  <div class="grid-container">
-      
-      <h2 class="title-section-black grid-section-title">{{ lang() === 'es' ? 'Otros Logros & Formación' : 'Other Achievements & Training' }}</h2>
+<div class="contenedor seccion">
+  <h2 class="titulo-seccion">{{ lang() === 'es' ? 'Otros Logros & Formación' : 'Other Achievements & Training' }}</h2>
 
-        <div class="card-container">
-          <div class="folder-tab">
-            <h3 class="folder-content">{{ lang() === 'es' ? '🏆 Premios y Reconocimientos' : '🏆 Awards and Recognitions' }}</h3>
-          </div>
-          <div class="folder-body">
-            @for (award of getAwards(); track $index) {
-              <div class="card award-margin">
-                <div class="img icon-flex">
-                  {{ award.icon }}
-                </div>
-                <div class="textBox">
-                  <div class="textContent">
-                    <p class="h1">{{ award.title }}</p>
-                  </div>
-                  <p class="p">{{ award.organizer }}</p>
-                </div>
-              </div>
-            }
+  <div class="columnas" appReveal variant="subir" [stagger]="true">
+    <div class="columna">
+      <h3>{{ lang() === 'es' ? '🏆 Premios y Reconocimientos' : '🏆 Awards and Recognitions' }}</h3>
+      @for (award of getAwards(); track $index) {
+        <div class="entrada">
+          <span class="icono" aria-hidden="true">{{ award.icon }}</span>
+          <div>
+            <p class="nombre">{{ award.title }}</p>
+            <p class="detalle mono">{{ award.organizer }}</p>
           </div>
         </div>
-
-        <div class="card-container">
-          <div class="folder-tab">
-            <h3 class="folder-content">{{ lang() === 'es' ? '🧑‍🎤 Idiomas' : '🧑‍🎤 Languages' }}</h3>
-          </div>
-          <div class="folder-body">
-            @for (langItem of getLanguages(); track $index) {
-              <div class="lang-item"> <div class="lang-header">
-                  <span>{{ langItem.name }}</span>
-                  <span class="lang-level">{{ langItem.level }}</span>
-                </div>
-                
-                <div class="loaderBar">
-                  <div class="loaderFill" [style.width.%]="langItem.percentage"></div>
-                </div>
-              </div>
-            }
-          </div>
-        </div>
-        <div class="card-container">
-          <div class="folder-tab">
-            <h3 class="folder-content">{{ lang() === 'es' ? '🎓 Cursos y Certificaciones' : '🎓 Courses and Certifications' }}</h3>
-          </div>
-          <div class="folder-body">
-            @for (course of getCourses(); track $index) {
-              <div class="card award-margin">
-                <div class="img icon-flex">📚</div>
-                <div class="textBox">
-                  <div class="textContent">
-                    <p class="h1">{{ course.name }}</p>
-                    <span class="span">{{ course.hours }}</span>
-                  </div>
-                  <p class="p">{{ course.platform }}</p>
-                </div>
-              </div>
-            }
-          </div>
-        </div>
-
+      }
     </div>
-</section>
+
+    <div class="columna">
+      <h3>{{ lang() === 'es' ? '🧑‍🎤 Idiomas' : '🧑‍🎤 Languages' }}</h3>
+      @for (langItem of getLanguages(); track $index) {
+        <div class="idioma">
+          <div class="idioma-cabecera">
+            <span class="nombre">{{ langItem.name }}</span>
+            <span class="mono">{{ langItem.level }}</span>
+          </div>
+          <div class="barra" aria-hidden="true">
+            <div class="relleno" [style.transform]="'scaleX(' + langItem.percentage / 100 + ')'"></div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="columna">
+      <h3>{{ lang() === 'es' ? '🎓 Cursos y Certificaciones' : '🎓 Courses and Certifications' }}</h3>
+      @for (course of getCourses(); track $index) {
+        <div class="entrada">
+          <span class="icono" aria-hidden="true">📚</span>
+          <div>
+            <p class="nombre">{{ course.name }}</p>
+            <p class="detalle mono">{{ course.platform }} · <span>{{ course.hours }}</span></p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

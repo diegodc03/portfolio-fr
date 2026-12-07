@@ -1,28 +1,11 @@
-<section class="section-general section-background-light">
-    <div class="parent">
-        <h2 class="title-about-me title-section-black">
-            {{ lang() === 'es' ? 'Sobre Mí' : 'About Me' }}
-        </h2>
-        <div class="div3 profile-picture">
-            <img
-                src="Photo_DiegoDeCastroMerillas.jpg"
-                [alt]="lang() === 'es' ? 'Retrato de Diego de Castro Merillas' : 'Portrait of Diego de Castro Merillas'"
-                class="profile-picture"
-                width="400"
-                height="500"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-            />
-        </div>
-        <div class="div4">
-            <p>
-                {{ lang() === 'es' ? 'Soy un desarrollador FullStack con experiencia en Java, Spring Boot y Angular. Me apasiona crear soluciones tecnológicas eficientes y escalables.' : 'I am a FullStack developer with experience in Java, Spring Boot, and Angular. I am passionate about creating efficient and scalable technological solutions.' }}
-            </p>
-            <p>
-                {{ lang() === 'es' ? 'Tengo habilidades en trabajo en equipo, resolución de problemas y una constante curiosidad por aprender nuevas tecnologías.' : 'I have skills in teamwork, problem-solving, and a constant curiosity for learning new technologies.' }}
-            </p>
-        </div>
-    </div>
-    
-</section>
+<div class="contenedor seccion" appReveal variant="fundido" [stagger]="true">
+  <h2 class="titulo titulo-seccion">{{ lang() === 'es' ? 'Sobre Mí' : 'About Me' }}</h2>
+  <div class="texto">
+    <p>
+      {{ lang() === 'es' ? 'Soy un desarrollador FullStack con experiencia en Java, Spring Boot y Angular. Me apasiona crear soluciones tecnológicas eficientes y escalables.' : 'I am a FullStack developer with experience in Java, Spring Boot, and Angular. I am passionate about creating efficient and scalable technological solutions.' }}
+    </p>
+    <p>
+      {{ lang() === 'es' ? 'Tengo habilidades en trabajo en equipo, resolución de problemas y una constante curiosidad por aprender nuevas tecnologías.' : 'I have skills in teamwork, problem-solving, and a constant curiosity for learning new technologies.' }}
+    </p>
+  </div>
+</div>

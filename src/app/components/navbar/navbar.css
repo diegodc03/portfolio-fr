@@ -1,287 +1,159 @@
-/* ============================================================
-   NAVBAR COMPONENT — navbar.css (Actualizado)
-   ============================================================ */
-
 .navbar {
   position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 1200px;
-  background-color: var(--bg-navbar);
-  border-radius: 50px;
-  padding: 10px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  inset: 0 0 auto 0;
   z-index: 888;
-  transition: top 0.4s ease-in-out;
+  background: var(--color-fondo);
+  border-bottom: var(--borde-ancho) solid var(--color-borde);
 }
 
-.navbar.nav-hidden {
-  top: -100px;
-}
-
-/* --- LOGO --- */
-.logo {
-  color: var(--text-primary);
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  flex-shrink: 0;
-}
-
-/* --- NAV LINKS (Contenedor Principal) --- */
-.nav-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.barra {
+  box-sizing: border-box;
+  max-width: calc(1200px + 2 * var(--margen-pagina));
+  height: var(--alto-navbar);
+  margin-inline: auto;
+  padding-inline: var(--margen-pagina);
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  gap: var(--esp-4);
 }
 
-.nav-links a {
-  color: var(--text-primary);
+.logo {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xl);
+  color: var(--color-texto);
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  transition: color 0.3s;
-  cursor: pointer;
-  white-space: nowrap;
 }
 
-.nav-links a:hover {
-  color: var(--accent-cyan);
+.nav-links {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  gap: var(--esp-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
+
+.nav-links li { display: flex; align-items: stretch; }
 
 .nav-link-btn {
-  background: none;
-  border: none;
+  border: 0;
   padding: 0;
-  margin: 0;
-  font: inherit;
-  -webkit-appearance: none;
-  appearance: none;
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  transition: color 0.3s;
-  cursor: pointer;
+  background: none;
+  font: var(--peso-medio) var(--texto-s) / 1 var(--fuente-base);
+  color: var(--color-texto-suave);
   white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duracion-rapida) var(--curva-salida);
 }
 
-.nav-link-btn:hover {
-  color: var(--accent-cyan);
+.nav-link-btn[aria-current] { color: var(--color-texto); }
+
+/* Barra de 2 px que solo se mueve con transform (1 px escalado) */
+.nav-links li.indicador {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--color-resalte);
+  transform-origin: left;
+  transition: transform var(--duracion-normal) var(--curva-entrada-salida);
 }
 
-/* Elemento para ocultar las acciones en escritorio dentro del ul */
-.mobile-only-actions {
-  display: none;
-}
+.nav-links li.mobile-only-actions { display: none; }
 
-/* --- RIGHT ACTIONS (Desktop) --- */
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.settings {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.nav-actions,
+.settings { display: flex; align-items: center; gap: var(--esp-2); }
 
 .icon-btn {
-  background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
-  border: none;
-  color: var(--text-primary);
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: var(--borde-ancho) solid var(--color-acento);
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--color-texto);
+  font: var(--peso-fuerte) var(--texto-s) / 1 var(--fuente-base);
   cursor: pointer;
-  transition: background-color 0.3s, transform 0.2s;
-  font-size: 1rem;
+  transition: transform var(--duracion-rapida) var(--curva-salida),
+    background-color var(--duracion-rapida) var(--curva-salida);
 }
 
-.icon-btn:hover {
-  background-color: color-mix(in srgb, var(--text-primary) 25%, transparent);
-  transform: scale(1.05);
-}
+.icon-btn:active { transform: scale(0.97); }
 
-.text-btn {
-  font-weight: bold;
-  font-size: 0.85rem;
-}
-
-/* --- HAMBURGER --- */
 .hamburger {
   display: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
   background: none;
-  border: none;
-  padding: 6px;
+  padding: 10px;
   cursor: pointer;
-  user-select: none;
-  z-index: 889;
 }
 
-/* Icono como máscara CSS: el color siempre sigue a --text-primary,
-   así que basta con un único SVG por estado para adaptarse a claro/oscuro. */
 .hamburger-icon {
   display: block;
   width: 24px;
   height: 24px;
-  background-color: var(--text-primary);
-  -webkit-mask-image: url('/images/menu-black.svg');
-  mask-image: url('/images/menu-black.svg');
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  transition: background-color 0.3s;
+  background: var(--color-texto);
+  mask: url('/images/menu-black.svg') center / contain no-repeat;
 }
 
-.hamburger-icon.is-open {
-  -webkit-mask-image: url('/images/x.svg');
-  mask-image: url('/images/x.svg');
+.hamburger-icon.is-open { mask-image: url('/images/x.svg'); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link-btn:hover { color: var(--color-texto); }
+  .icon-btn:hover { transform: translateY(-1px); background: var(--color-acento-suave); }
 }
 
-/* ============================================================
-   MOBILE — ≤ 768px (Ajustes para que entre todo)
-   ============================================================ */
-@media (max-width: 768px) {
-  .navbar {
-    top: 12px;
-    width: 92%;
-    padding: 8px 20px;
-    border-radius: 30px;
-  }
+@media (max-width: 899px) {
+  .settings { display: none; }
+  .hamburger { display: block; }
 
-  .hamburger {
-    display: block;
-  }
-
-  /* Ocultamos las acciones de la derecha para que no se amontonen con el logo */
-  .nav-actions .settings {
-    display: none;
-  }
-
-  /* Menú desplegable colgando de la propia píldora del navbar (no a pantalla
-     completa), para que el botón hamburguesa/X nunca quede tapado por el panel. */
   .nav-links {
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     left: 0;
-    width: 100%;
-    height: auto;
-    max-height: calc(100vh - 120px);
-    overflow-y: auto;
-    background: color-mix(in srgb, var(--bg-navbar) 98%, black);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border-radius: 24px;
-    display: flex;
+    right: 0;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    padding: 24px 0;
+    gap: 0;
+    max-height: calc(100vh - var(--alto-navbar));
+    overflow-y: auto;
+    padding: var(--esp-2) var(--margen-pagina) var(--esp-6);
+    background: var(--color-fondo);
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
-    transform: scale(0.97) translateY(-6px);
-    transform-origin: top center;
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
-    z-index: 900;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    transform: translateY(calc(-1 * var(--distancia-corta)));
+    transition: opacity var(--duracion-rapida) var(--curva-salida),
+      transform var(--duracion-rapida) var(--curva-salida),
+      visibility 0s linear var(--duracion-rapida);
   }
 
   .nav-links.active {
     opacity: 1;
     visibility: visible;
-    pointer-events: auto;
-    transform: scale(1) translateY(0);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0s;
+    transform: none;
+    transition-delay: 0s;
   }
 
-  .nav-links li {
+  .nav-link-btn {
     width: 100%;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.25s ease;
+    min-height: 48px;
+    text-align: left;
+    font-size: var(--texto-l);
   }
 
-  .nav-links.active li {
-    opacity: 1;
+  .nav-link-btn[aria-current] {
+    text-decoration: underline 2px var(--color-resalte);
+    text-underline-offset: 6px;
   }
 
-  /* Delay escalonado para los links */
-  .nav-links.active li:nth-child(1) { transition-delay: 0.08s; }
-  .nav-links.active li:nth-child(2) { transition-delay: 0.12s; }
-  .nav-links.active li:nth-child(3) { transition-delay: 0.16s; }
-  .nav-links.active li:nth-child(4) { transition-delay: 0.2s; }
-  .nav-links.active li:nth-child(5) { transition-delay: 0.24s; }
-  .nav-links.active li:nth-child(6) { transition-delay: 0.28s; }
-  .nav-links.active li:nth-child(7) { transition-delay: 0.32s; }
-
-  .nav-links a,
-  .nav-links .nav-link-btn {
-    font-size: 1.5rem;
-    padding: 15px 0;
-    display: block;
-    width: 100%;
-    text-align: center;
-  }
-
-  /* --- ACCIONES DENTRO DEL MENÚ MÓVIL --- */
-  .mobile-only-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 20px;
-  }
-
-  .menu-divider {
-    width: 40%;
-    height: 1px;
-    background: var(--border-subtle);
-    border: none;
-    margin-bottom: 25px;
-  }
-
-  .settings-mobile {
-    display: flex;
-    gap: 20px;
-  }
-
-  .settings-mobile .icon-btn {
-    width: 50px;
-    height: 50px;
-    font-size: 1.4rem;
-    background-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
-  }
-}
-
-/* ============================================================
-   SMALL MOBILE — ≤ 480px
-   ============================================================ */
-@media (max-width: 480px) {
-  .logo {
-    font-size: 1.1rem;
-  }
-  
-  .navbar {
-    width: 95%;
-  }
+  .nav-links li.indicador { display: none; }
+  .nav-links li.mobile-only-actions { display: flex; gap: var(--esp-3); padding-top: var(--esp-4); }
+  .mobile-only-actions .icon-btn { width: 48px; height: 48px; }
 }

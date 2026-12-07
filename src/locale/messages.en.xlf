@@ -138,7 +138,7 @@
         <target>Continuous Learning</target>
       </trans-unit>
       <trans-unit id="skill.adaptability" datatype="html">
-        <source>Adaptabilidad</target>
+        <source>Adaptabilidad</source>
         <target>Adaptability</target>
       </trans-unit>
       <trans-unit id="skill.time" datatype="html">

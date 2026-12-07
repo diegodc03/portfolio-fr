@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { CarrouselItem } from '../../../pages/photos-portfolio/model/CarouselItem';
 import { MatAccordion } from '@angular/material/expansion';
-import { ExpansionPanel } from '../expansion-panel/expansion-panel';
+import { ExpansionPanel, PhotoSelection } from '../expansion-panel/expansion-panel';
 import { ImageModal } from '../image-modal/image-modal';
 import { PhotosService } from '../../../services/photos.service';
 
@@ -24,7 +23,11 @@ export class ExpansionPanelFather {
   /** Álbumes agrupados, calculados y cacheados por el servicio. */
   readonly carrouselsAgrupados = this.photosService.albums;
 
-  openModal(photo: CarrouselItem): void {
+  /** Miniatura desde la que se abrió el modal. */
+  readonly origen = signal<HTMLElement | null>(null);
+
+  openModal({ photo, origen }: PhotoSelection): void {
+    this.origen.set(origen);
     const index = this.photosService.findPhotoIndex(photo.id);
     if (index !== -1) {
       this.selectedPhotoIndex.set(index);

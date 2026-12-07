@@ -30,6 +30,6 @@ export const THEME_BODY_CLASS: Readonly<Record<ResolvedTheme, string>> = {
 
 /** Color de la barra de navegador (meta theme-color) por tema, para mejor integración mobile. */
 export const THEME_COLOR: Readonly<Record<ResolvedTheme, string>> = {
-  light: '#f5f5f5',
-  dark: '#1e1d1d',
+  light: '#FFFFE3',
+  dark: '#262626',
 };

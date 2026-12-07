@@ -1,204 +1,39 @@
-/* --- GRID LAYOUT --- */
-.grid-container {
+.columnas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 30px;
-  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--esp-8) var(--esp-6);
 }
 
-.grid-section-title {
-  grid-column: 1 / -1; /* Hace que el título ocupe toda la fila */
-  margin-bottom: 20px;
+.columna {
+  border-top: var(--borde-ancho) solid var(--color-borde);
+  padding-top: var(--esp-4);
 }
 
-/* --- ESTILOS ESPECÍFICOS: IDIOMAS --- */
-.lang-item {
-  margin-bottom: 20px;
-  color: var(--text-primary);
+h3 { font-size: var(--texto-xl); margin-bottom: var(--esp-6); }
+
+.entrada {
+  display: flex;
+  gap: var(--esp-4);
+  padding-block: var(--esp-3);
 }
 
-.lang-header {
+.icono { font-size: var(--texto-l); }
+.nombre { font-weight: var(--peso-fuerte); overflow-wrap: anywhere; }
+.detalle { color: var(--color-texto-suave); }
+
+.idioma { padding-block: var(--esp-3); }
+
+.idioma-cabecera {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 5px;
-  font-weight: 600;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-2);
 }
 
-.lang-level {
-  color: var(--accent-blue);
-}
+.barra { height: 2px; background: var(--color-borde); }
 
-.loaderBar::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
+.relleno {
   height: 100%;
-  border-radius: 5px;
-  background: repeating-linear-gradient(45deg, var(--accent-blue-strong) 0 30px, var(--accent-blue-light) 0 40px) right/200% 100%;
-  animation: fillProgress 6s ease-in-out infinite, lightEffect 1s infinite linear;
-  animation-fill-mode: forwards;
-}
-
-.loaderBar {
-  width: 100%; /* Que ocupe todo el ancho disponible en la card */
-  height: 12px;
-  background: color-mix(in srgb, var(--text-primary) 10%, transparent); /* Fondo sutil para el estilo glass */
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--accent-blue) 50%, transparent);
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 15px;
-}
-
-.loaderFill {
-  height: 100%;
-  border-radius: 5px;
-  background: repeating-linear-gradient(45deg, var(--accent-blue-strong) 0 15px, var(--accent-blue-light) 15px 30px);
-  background-size: 200% 100%;
-  
-  /* Animación de entrada (solo una vez) y efecto de luz (infinito) */
-  animation: 
-    fillEffect 2s ease-out forwards, 
-    lightEffect 2s infinite linear;
-}
-
-/* --- ESTILOS ESPECÍFICOS: CURSOS --- */
-.course-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.course-list li {
-  margin-bottom: 12px;
-  border-left: 2px solid var(--accent-blue); /* Pequeña línea azul a la izquierda */
-  padding-left: 10px;
-}
-
-.course-name {
-  display: block;
-  font-weight: bold;
-  color: var(--text-primary);
-}
-
-.course-meta {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-/* Para separar las tarjetas dentro del cuerpo de la carpeta */
-.award-margin {
-  margin-bottom: 12px;
-  width: 100% !important; /* Para que ocupen todo el ancho de la carpeta */
-  max-width: none !important; /* Eliminamos el límite de 290px */
-}
-
-/* Para centrar los emojis/iconos dentro del cuadro de color */
-.icon-flex {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  flex-shrink: 0; /* Evita que el icono se aplaste */
-}
-
-/* Asegúrate de que el contenedor padre no corte las sombras al hacer hover */
-.folder-body {
-  padding: 20px;
-  overflow: visible; 
-}
-
-.card {
-  width: 100%;
-  max-width: 290px;
-  height: 70px;
-  background: var(--bg-secondary);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: left;
-  backdrop-filter: blur(10px);
-  transition: 0.5s ease-in-out;
-}
-
-.card:hover {
-  cursor: pointer;
-  transform: scale(1.05);
-}
-
-.img {
-  width: 50px;
-  height: 50px;
-  margin-left: 10px;
-  border-radius: 10px;
-  background: var(--gradient-purple);
-}
-
-.card:hover > .img {
-  transition: 0.5s ease-in-out;
-  background: var(--gradient-warm);
-}
-
-.textBox {
-  width: calc(100% - 90px);
-  margin-left: 10px;
-  color: var(--text-primary);
-  font-family: 'Poppins' sans-serif;
-}
-
-.textContent {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.span {
-  font-size: 10px;
-}
-
-.h1 {
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.p {
-  font-size: 12px;
-  font-weight: lighter;
-}
-
-
-/* --- AJUSTES PARA MÓVIL --- */
-@media (max-width: 768px) {
-  .section-general {
-    padding: 40px 5%; /* Reducimos el margen lateral drásticamente */
-  }
-
-  .grid-container {
-    /* Bajamos el minmax para que quepa en pantallas de 320px */
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-    gap: 20px;
-  }
-
-  .folder-body {
-    min-width: unset; /* Quitamos el ancho mínimo fijo */
-    width: 100%;
-    padding: 15px; /* Menos padding interno */
-    border-radius: 0 20px 20px 20px;
-  }
-
-  .card {
-    max-width: 100%; /* La tarjeta ocupa todo el ancho del folder */
-    height: auto;
-    padding: 10px 0;
-  }
-
-  .folder-tab {
-    width: 140px; /* Pestaña un poco más pequeña */
-    font-size: 0.8rem;
-  }
-
-  .title-section-black, .title-section-white {
-    font-size: 1.4rem; /* Título más pequeño para que no rompa */
-  }
+  background: var(--color-acento);
+  transform-origin: left;
 }

@@ -1,289 +1,291 @@
-/* En styles.css (Global) */
-html, body {
+/* ============================================================
+   Base global. Los colores y tiempos salen de design/tokens.css
+   ============================================================ */
+html {
+  scroll-padding-top: var(--alto-navbar);
+}
+
+body {
   margin: 0;
-  padding: 0;
-  height: 100%;
-  width: 100%;
+  min-height: 100%;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-base);
+  line-height: var(--interlineado);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fuente-titulo);
+  font-weight: var(--peso-normal);
+  line-height: 1.1;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+a { color: var(--color-acento); }
+
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
 }
 
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
-  z-index: 999;
-  padding: 10px 16px;
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  z-index: 1000;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--color-superficie);
+  color: var(--color-texto);
 }
 
 .skip-link:focus {
-  left: 8px;
-  top: 8px;
+  left: var(--esp-2);
+  top: var(--esp-2);
 }
 
-
-/* En el CSS del componente padre (donde está el <main>) */
-.main, .content, .left-side {
+/* --- Un contenedor y una rejilla de 12 columnas --- */
+.contenedor {
+  box-sizing: border-box;
   width: 100%;
-  /* Asegúrate de no tener paddings aquí que encajonen el diseño */
-  padding: 0; 
-  margin: 0;
+  max-width: calc(1200px + 2 * var(--margen-pagina));
+  margin-inline: auto;
+  padding-inline: var(--margen-pagina);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--esp-6);
+  align-content: start;
 }
 
+.contenedor > * { grid-column: 1 / -1; }
+
+@media (min-width: 900px) {
+  .contenedor { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+.seccion {
+  padding-block: var(--esp-seccion);
+  row-gap: var(--esp-8);
+}
 
 .component-general {
-  width: 100%;
-  min-height: 100vh;
-
-}
-
-
-/** Titulos de secciones **/
-
-.title-section-black {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 1.8rem;
-  color: var(--text-dark);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 40px; /* Separación con la línea de tiempo */
-  border-bottom: 1px solid var(--border-color); /* Una línea sutil debajo del título */
-  padding-bottom: 10px;
-}
-
-
-.title-section-white {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 1.8rem;
-  color: var(--text-light);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 40px; /* Separación con la línea de tiempo */
-  border-bottom: 1px solid var(--border-color); /* Una línea sutil debajo del título */
-  padding-bottom: 10px;
-}
-
-/* --text-light no da contraste suficiente sobre --bg-tertiary en modo oscuro
-   (usado por section-background-light en about-me y contact); --text-dark da
-   buen contraste en ambos temas, así que no depende de la clase de tema
-   (evita parpadeo de texto ilegible antes de que ThemeService aplique la clase) */
-.section-background-light .title-section-white {
-  color: var(--text-dark);
-}
-
-
-/** BackGround general de secciones **/
-.section-background-dark {
-  background-color: var(--bg-primary);
-}
-
-.section-background-light {
-  background-color: var(--bg-tertiary);
-}
-
-.section-general {
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  padding: 100px 12%;
+  border-top: var(--borde-ancho) solid var(--color-borde);
 }
 
+#inicio { border-top: 0; }
 
-/** CARD MODELO **/
-:root {
-    /* GLASSMORPHISM */
-    --glass-bg: rgba(45, 45, 45, 0.6);
-    --border-glass: 1px solid rgba(255, 255, 255, 0.1);
-    --radius: 30px;
+@media (min-width: 900px) {
+  .component-general { min-height: 100vh; }
+}
 
-    --bg-primary: #1e1d1d;
-    --bg-secondary: #3b3b3b;
-    --bg-tertiary: #a5a5a5;
-    --bg-card: rgb(59, 59, 59);
-    --bg-navbar: rgba(0, 0, 0, 0.9);
+.titulo-seccion {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
 
-    --text-primary: #e5e7eb;
-    --text-primary-title: #e5e7eb;
-    --text-secondary: #9ca3af;
+.mono {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-s);
+}
 
-    --border-color: #4b5563;
-    --border-subtle: #333333;
-
-    /* TEXT */
-    --text-primary: #e5e7eb;
-    --text-secondary: #9ca3af;
-    --text-dark: rgb(26, 25, 25);
-    --text-light: rgb(191, 183, 183);
-    --text-muted: #ccc;
-    --text-soft: #888;
-
-    /* ACCENTS */
-    --accent-blue: #2563eb;
-    --accent-blue-strong: #0031F2;
-    --accent-blue-light: #006DFE;
-    --accent-green: #2ecc71;
-    --accent-orange: #ffb347;
-    --accent-red: #712020;
-    --accent-cyan: #3498db;
-    --brand-linkedin: #0e76a8;
-    --brand-email: #9cd67b;
-
-    /* BORDERS & DIVIDERS */
-    --border-color: #4b5563;
-    --border-subtle: #333333;
-    --border-light: #e5e7eb;
-    --border-dark: #222;
-    --border-muted: #444;
-    --border-strong: #555;
-
-    /* GRADIENTS */
-    --gradient-blue: linear-gradient(#0031F2, #006DFE);
-    --gradient-purple: linear-gradient(#d7cfcf, #9198e5);
-    --gradient-warm: linear-gradient(#9198e5, #712020);
-
-    /* Legacy helpers */
-    --gray-400: var(--text-secondary);
-  }
-
-  body.light-theme {
-    /* BACKGROUNDS - Light Mode (más oscuro para mejor contraste) */
-    --bg-primary: #e0e0e0;
-    --bg-secondary: #f5f5f5;
-    --bg-tertiary: #c8c8c8;
-    --bg-card: #ebebeb;
-    --bg-navbar: rgba(245, 245, 245, 0.95);
-
-    /* TEXT - Light Mode */
-    --text-primary: #1a1a1a;
-    --text-secondary: #444444;
-    --text-dark: #0d0d0d;
-    --text-light: #333333;
-    --text-muted: #555555;
-    --text-soft: #666666;
-
-    /* BORDERS - Light Mode */
-    --border-color: #b0b0b0;
-    --border-subtle: #cccccc;
-    --border-light: #dcdcdc;
-    --border-dark: #999999;
-    --border-muted: #aaaaaa;
-    --border-strong: #888888;
-
-    /* ACCENTS remain the same */
-    --accent-blue: #1d4ed8;
-    --accent-green: #16a34a;
-    --accent-orange: #f97316;
-    --accent-red: #dc2626;
-  }
-
-  body.dark-theme {
-    /* Already your default, but explicit */
-    --bg-primary: #1e1d1d;
-    --bg-secondary: #3b3b3b;
-    --bg-tertiary: #a5a5a5;
-    --bg-card: rgb(59, 59, 59);
-    --bg-navbar: rgba(0, 0, 0, 0.9);
-
-    --text-primary: #e5e7eb;
-    --text-secondary: #9ca3af;
-
-    --border-color: #4b5563;
-    --border-subtle: #333333;
-  }
-
-
-
-.card-container {
+/* --- Enlace: el subrayado se dibuja de izquierda a derecha --- */
+.enlace {
+  color: var(--color-texto);
+  text-decoration: none;
+  background: linear-gradient(var(--color-acento), var(--color-acento)) left bottom / 100% 1px no-repeat;
   position: relative;
-  margin-top: 60px; /* Espacio para que la pestaña sobresalga */
-  width: 90%;
+  display: inline-block;
+  padding-bottom: 2px;
 }
 
-/* 1. La Pestaña (Rectángulo de arriba) */
-.folder-tab {
-  position: absolute;
-  top: -59px; /* Altura de la pestaña */
-  left: 0;
-  width: 160px; /* Ancho de la pestaña */
-  height: 40px; /* +1px para solapar con la base y que no se vea una línea */
-  background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  border-radius: 30px 30px 0 0;
-  padding: 10px 20px;
-  z-index: 2;
-
-
-}
-
-.folder-content {
-  width: 100%;
-  height: 100%;
-  background-color: var(--bg-tertiary);
-  border-radius: 30px;
-  text-align: center;
-  font-weight: bold;
-  line-height: 20px;
-  color: var(--text-dark);
-  /* Centrar verticalmente */
-  display: flex;  justify-content: center;
-  align-items: center;
-}
-
-/* 2. El Cuerpo (Cuadrado de abajo) */
-.folder-body {
-  position: relative;
-  min-width: 300px;
-  min-height: 220px;
-  background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  /* Redondeamos todo menos la esquina superior izquierda donde toca la pestaña */
-  border-radius: 0 30px 30px 30px;
-  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
-  padding: 30px;
-  z-index: 1;
-}
-
-/* 3. La Curva de Unión (El secreto del diseño) */
-.folder-tab::after {
+.enlace::after {
   content: "";
   position: absolute;
-  right: -30px; /* Ancho de la curva */
-  bottom: 0;
-  width: 30px;
-  height: 30px;
-  /* El truco: un círculo transparente que "muerde" un fondo sólido */
-    background: radial-gradient(circle at top right, transparent 70%, var(--bg-card) 70.5%);
-    /* Opcional: añade un pequeño borde a la curva */
-    mask-image: radial-gradient(circle at top right, transparent 70%, black 71%);
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--color-acento);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duracion-rapida) var(--curva-salida);
 }
 
+.enlace:focus-visible::after { transform: scaleX(1); }
 
-
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
-/* View Transitions - Transiciones suaves entre páginas */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.3s;
+/* --- Botón --- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  padding: 0 var(--esp-6);
+  border: var(--borde-ancho) solid var(--color-acento);
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--color-texto);
+  font: var(--peso-medio) var(--texto-m) / 1 var(--fuente-base);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--duracion-rapida) var(--curva-salida),
+    background-color var(--duracion-rapida) var(--curva-salida);
 }
 
-::view-transition-old(root) {
-  animation: fade-out 0.3s ease-out;
+.boton:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--duracion-minima);
 }
 
-::view-transition-new(root) {
-  animation: fade-in 0.3s ease-in;
+@media (hover: hover) and (pointer: fine) {
+  .enlace:hover::after { transform: scaleX(1); }
+  .boton:hover { transform: translateY(-1px); background: var(--color-acento-suave); }
+  .boton:active { transform: translateY(1px) scale(0.985); }
 }
 
-@keyframes fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; transform: translateY(-10px); }
+/* ============================================================
+   Revelado al hacer scroll (appReveal). Sin script no hay nada oculto.
+   ============================================================ */
+.reveal--subir,
+.reveal--lado,
+.reveal--fundido,
+.reveal-grupo > * {
+  opacity: 0;
 }
 
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.reveal--subir, .reveal-grupo.reveal--subir > * { transform: translateY(var(--distancia-media)); }
+.reveal--lado, .reveal-grupo.reveal--lado > * { transform: translateX(calc(-1 * var(--distancia-media))); }
+
+/* En grupo se animan los hijos, no el contenedor */
+.reveal-grupo.reveal--subir,
+.reveal-grupo.reveal--lado,
+.reveal-grupo.reveal--fundido { opacity: 1; transform: none; }
+.reveal-grupo.reveal--fundido > * { transform: none; }
+
+.reveal-grupo > :nth-child(2) { --reveal-i: 1; }
+.reveal-grupo > :nth-child(3) { --reveal-i: 2; }
+.reveal-grupo > :nth-child(n + 4) { --reveal-i: 3; }
+
+.reveal.is-visible:not(.reveal-grupo):not(.reveal--regla),
+.reveal-grupo.is-visible > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--duracion-lenta) var(--curva-salida),
+    transform var(--duracion-lenta) var(--curva-salida);
+  transition-delay: calc(var(--reveal-i, 0) * var(--escalonado) + var(--reveal-delay, 0ms));
 }
+
+/* Variante "regla": línea de 1 px que se dibuja y el texto aparece detrás */
+.reveal--regla { position: relative; }
+
+.reveal--regla::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--borde-ancho);
+  background: var(--color-borde);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.reveal--regla > * {
+  opacity: 0;
+  transform: translateY(var(--distancia-corta));
+}
+
+.reveal--regla.is-visible::before {
+  transform: scaleX(1);
+  transition: transform var(--duracion-lenta) var(--curva-salida);
+}
+
+.reveal--regla.is-visible > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--duracion-lenta) var(--curva-salida),
+    transform var(--duracion-lenta) var(--curva-salida);
+  transition-delay: var(--escalonado);
+}
+
+/* ============================================================
+   Keyframes compartidos
+   ============================================================ */
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes desvanecer { to { opacity: 0; } }
+@keyframes subir-linea { from { transform: translateY(105%); } }
+@keyframes subir-corto { from { opacity: 0; transform: translateY(var(--distancia-corta)); } }
+@keyframes dibujar-regla { from { transform: scaleX(0); } }
+@keyframes crecer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes levantar-telon { to { transform: scaleY(0); } }
+@keyframes asentar-foto { from { opacity: 0.6; } }
+@keyframes vt-circulo {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+@keyframes vt-entra-derecha { from { opacity: 0; transform: translateX(4%); } }
+@keyframes vt-sale-izquierda { to { opacity: 0; transform: translateX(-4%); } }
+@keyframes vt-entra-izquierda { from { opacity: 0; transform: translateX(-4%); } }
+@keyframes vt-sale-derecha { to { opacity: 0; transform: translateX(4%); } }
+
+/* ============================================================
+   View Transitions, separadas por clase en <html> (ADR-0004)
+   ============================================================ */
+.vt-theme::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.vt-theme::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: vt-circulo 400ms var(--curva-entrada-salida) both;
+}
+
+.vt-to-photos::view-transition-old(root) {
+  animation: vt-sale-izquierda var(--duracion-normal) var(--curva-entrada-salida) both;
+}
+
+.vt-to-photos::view-transition-new(root) {
+  animation: vt-entra-derecha 420ms var(--curva-salida) both;
+}
+
+.vt-to-cv::view-transition-old(root) {
+  animation: vt-sale-derecha var(--duracion-normal) var(--curva-entrada-salida) both;
+}
+
+.vt-to-cv::view-transition-new(root) {
+  animation: vt-entra-izquierda 420ms var(--curva-salida) both;
+}
+
+/* ============================================================
+   Angular Material: acordeón sin animar la altura
+   ============================================================ */
+.mat-expansion-panel,
+.mat-expansion-panel-content-wrapper,
+.mat-expansion-panel-header {
+  transition: none !important;
+}
+
+/* La cabecera crece con su texto: los nombres de álbum no caben en 48 px */
+.mat-expansion-panel-header {
+  --mat-expansion-header-collapsed-state-height: auto;
+  --mat-expansion-header-expanded-state-height: auto;
+  min-height: 64px;
+  padding-block: var(--esp-3);
+}
+
+@media (max-width: 600px) {
+  .mat-expansion-panel-header .mat-content { flex-direction: column; gap: var(--esp-1); }
+
+  .mat-content > .mat-expansion-panel-header-title,
+  .mat-content > .mat-expansion-panel-header-description {
+    flex: none;
+    margin-right: var(--esp-3);
+  }
+}
+
+.mat-expanded .mat-expansion-panel-body {
+  animation: subir-corto var(--duracion-normal) var(--curva-salida);
+}
+
+:root:has(body.modal-open) { overflow: hidden; }

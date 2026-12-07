@@ -27,6 +27,7 @@
             ],
             "styles": [
               "src/custom-theme.scss",
+              "design/tokens.css",
               "src/styles.css"
             ]
           },
@@ -98,6 +99,7 @@
               }
             ],
             "styles": [
+              "design/tokens.css",
               "src/styles.css"
             ]
           }

@@ -1,19 +1,16 @@
-<section class="skills-section section-background-dark">
-  
-  @for (section of getSkillSections(); track section.titleType) {
-    <div class="sections-container">
-        <div class="header-block">
-            <h3 class="title-section-white">{{ section.titleType }}</h3>
-            <p class="subtitle">{{ section.subtitleType }}</p>
-        </div>
+<div class="contenedor seccion">
+  @for (section of getSkillSections(); track $index) {
+    <div class="grupo contenedor-interno" appReveal variant="lado" [stagger]="true">
+      <div class="cabecera">
+        <h3>{{ section.titleType }}</h3>
+        <p class="subtitulo">{{ section.subtitleType }}</p>
+      </div>
 
-        <div class="tags-container">
-            @for (skill of section.skills; track skill) {
-                <div class="tag">
-                {{ skill }}
-                </div>
-            }
-        </div>
+      <ul class="etiquetas mono">
+        @for (skill of section.skills; track $index) {
+          <li>{{ skill }}</li>
+        }
+      </ul>
     </div>
-    }
-</section>
+  }
+</div>

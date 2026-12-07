@@ -2,9 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 import { MatExpansionModule } from '@angular/material/expansion';
 import { Carrousel } from '../../../pages/photos-portfolio/model/Carrousel';
 import { CarrouselItem } from '../../../pages/photos-portfolio/model/CarouselItem';
+import { currentLang } from '../../../services/translation.service';
+
+export interface PhotoSelection {
+  photo: CarrouselItem;
+  origen: HTMLElement;
+}
 
 /** Nº de columnas del grid tipo "masonry" simulado con módulo. */
-const GRID_COLUMNS = 4 as const;
+const GRID_COLUMNS = 2 as const;
 
 /**
  * Nº de fotos visibles inicialmente por álbum.
@@ -28,7 +34,8 @@ export class ExpansionPanel {
   readonly expansionPanelOpened = input(false);
   readonly carrousel = input.required<Carrousel>();
 
-  photoClick = output<CarrouselItem>();
+  photoClick = output<PhotoSelection>();
+  readonly lang = currentLang;
 
   /** Cuántas fotos del álbum se muestran actualmente ("mostrar más" progresivo). */
   private readonly visibleCount = signal<number>(INITIAL_VISIBLE_COUNT);
@@ -56,8 +63,8 @@ export class ExpansionPanel {
     return result;
   });
 
-  onPhotoClick(photo: CarrouselItem): void {
-    this.photoClick.emit(photo);
+  onPhotoClick(photo: CarrouselItem, event: Event): void {
+    this.photoClick.emit({ photo, origen: event.currentTarget as HTMLElement });
   }
 
   showMore(): void {

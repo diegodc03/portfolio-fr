@@ -1,0 +1,100 @@
+/* Tokens del proyecto (ADR-0007). Dirección "Positivado" + hoja técnica · paleta Ink wash.
+   Para cambiar de paleta, sustituye los 12 colores de cada bloque. */
+
+:root,
+.light-theme {
+  color-scheme: light;
+
+  --color-fondo: #FFFFE3;
+  --color-superficie: #FFFFFF;
+  --color-borde: #CBCBCB;
+  --color-texto: #4A4A4A;
+  --color-texto-suave: #5C5C5C;
+  --color-acento: #637689;
+  --color-acento-texto: #FFFFFF;
+  --color-acento-suave: #E6EAEF;
+  --color-resalte: #6D8196;
+  --color-exito: #1F7A4D;
+  --color-aviso: #9A6700;
+  --color-error: #B42318;
+
+  --fuente-titulo: "Instrument Serif", Georgia, serif;
+  --fuente-base: "Instrument Sans", Arial, sans-serif;
+  --fuente-mono: "IBM Plex Mono", "Courier New", monospace;
+  --texto-xs: 0.75rem;
+  --texto-s: 0.875rem;
+  --texto-m: 1rem;
+  --texto-l: 1.25rem;
+  --texto-xl: 1.75rem;
+  --texto-xxl: 2.25rem;
+  --texto-hero: clamp(64px, 10vw, 144px);
+  --texto-anio: clamp(48px, 6vw, 72px);
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-fuerte: 600;
+  --interlineado: 1.5;
+
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+  --esp-12: 3rem;
+  --esp-seccion: clamp(4rem, 10vh, 7rem);
+  --margen-pagina: clamp(1rem, 5vw, 4rem);
+  --alto-navbar: 4rem;
+
+  --radio: 8px;
+  --radio-grande: 12px;
+  --sombra: none;
+  --borde-ancho: 1px;
+
+  --duracion-minima: 110ms;
+  --duracion-rapida: 160ms;
+  --duracion-normal: 280ms;
+  --duracion-lenta: 720ms;
+  --duracion-hero-texto: 520ms;
+  --duracion-telon: 1000ms;
+  --duracion-diapositiva: 3000ms;
+  --curva-salida: cubic-bezier(.22, 1, .36, 1);
+  --curva-entrada-salida: cubic-bezier(.65, 0, .35, 1);
+  --curva-enfasis: cubic-bezier(.16, 1, .3, 1);
+  --distancia-corta: 8px;
+  --distancia-media: 16px;
+  --escalonado: 80ms;
+}
+
+.dark-theme,
+:root:has(> body.dark-theme) {
+  color-scheme: dark;
+
+  --color-fondo: #262626;
+  --color-superficie: #303030;
+  --color-borde: #4A4A4A;
+  --color-texto: #FFFFE3;
+  --color-texto-suave: #CBCBCB;
+  --color-acento: #A9B8C8;
+  --color-acento-texto: #262626;
+  --color-acento-suave: #3A4048;
+  --color-resalte: #6D8196;
+  --color-exito: #5FCB94;
+  --color-aviso: #E6B450;
+  --color-error: #F08A80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  .light-theme,
+  .dark-theme {
+    --duracion-minima: 100ms;
+    --duracion-rapida: 120ms;
+    --duracion-normal: 120ms;
+    --duracion-lenta: 120ms;
+    --duracion-hero-texto: 120ms;
+    --duracion-telon: 120ms;
+    --distancia-corta: 0px;
+    --distancia-media: 0px;
+    --escalonado: 0ms;
+  }
+}

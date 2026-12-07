@@ -1,82 +1,47 @@
+/* Rejilla editorial: dos columnas desiguales, fotos en su proporción original */
 .row {
-  display: flex;
-  flex-wrap: wrap;
-  padding: 0 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: var(--esp-6);
+  padding-block: var(--esp-4);
 }
 
-/* Create four equal columns that sits next to each other */
 .column {
-  flex: 25%;
-  max-width: 25%;
-  box-sizing: border-box;
-  padding: 0 4px;
+  display: grid;
+  gap: var(--esp-6);
 }
 
-.column img {
-  margin-top: 8px;
-  vertical-align: middle;
-  width: 100%;
-}
-
-.photo-item {
-  margin: 0;
-}
+.column + .column { padding-top: var(--esp-12); }
+.photo-item { margin: 0; }
 
 .clickable-image-btn {
   display: block;
   width: 100%;
+  overflow: hidden;
   padding: 0;
-  margin: 0;
-  border: none;
-  background: none;
+  border: 0;
+  background: var(--color-acento-suave);
   cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
 }
 
 .clickable-image {
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--duracion-normal) var(--curva-salida);
 }
 
-.clickable-image:hover {
-  transform: scale(1.02);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+@media (hover: hover) and (pointer: fine) {
+  .clickable-image-btn:hover .clickable-image { transform: scale(1.025); }
 }
 
-/* Responsive layout - makes a two column-layout instead of four columns */
-@media screen and (max-width: 800px) {
-  .column {
-    flex: 50%;
-    max-width: 50%;
-  }
-}
-
-/* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
-@media screen and (max-width: 600px) {
-  .column {
-    flex: 100%;
-    max-width: 100%;
-  }
+@media (max-width: 600px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .column + .column { padding-top: 0; }
 }
 
 .show-more-btn {
-  display: block;
-  margin: 16px auto 4px;
-  padding: 8px 20px;
-  border: 1px solid var(--border-color, #4b5563);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-primary, inherit);
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition: background-color 0.2s, transform 0.15s;
-}
-
-.show-more-btn:hover {
-  background-color: var(--bg-tertiary, rgba(255, 255, 255, 0.08));
-}
-
-.show-more-btn:active {
-  transform: scale(0.97);
+  display: flex;
+  margin: var(--esp-6) auto var(--esp-2);
 }

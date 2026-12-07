@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { currentLang } from '../../services/translation.service';
+import { Reveal } from '../../shared/reveal/reveal.directive';
 
 interface HabilitiesType {
   titleType: string;
@@ -11,7 +12,7 @@ interface HabilitiesType {
 @Component({
   selector: 'app-capabilites',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Reveal],
   templateUrl: './capabilites.html',
   styleUrl: './capabilites.css',
 })

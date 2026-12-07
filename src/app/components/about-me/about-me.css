@@ -1,94 +1,11 @@
-/* ============================================================
-   ABOUT-ME COMPONENT — about-me.css
-   ============================================================ */
-
-.parent {
+.texto {
   display: grid;
-  grid-template-columns: 1fr 2fr;   /* photo | text side by side */
-  grid-template-rows: auto auto;
-  gap: 20px 32px;
-  width: 100%;
-  align-items: start;
+  gap: var(--esp-6);
+  font-size: clamp(var(--texto-l), 2.4vw, var(--texto-xl));
+  line-height: 1.55;
 }
 
-/* Title spans full width */
-.title-about-me {
-  grid-column: 1 / -1;
-}
-
-/* Photo column */
-.div3 {
-  grid-column: 1;
-  grid-row: 2;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.profile-picture {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 20px;
-  box-shadow: 8px 8px 0px var(--border-dark);
-  opacity: 0.45;
-  transition: opacity 0.3s ease;
-}
-
-.profile-picture:hover {
-  opacity: 0.85;
-}
-
-/* Text column */
-.div4 {
-  grid-column: 2;
-  grid-row: 2;
-  color: var(--text-dark);
-  padding: 16px 0;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  font-weight: 500;
-  line-height: 1.7;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
-/* Tablet: stack vertically */
-@media (max-width: 950px) {
-  .parent {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .div3 {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  /* En una sola columna el cuadrado ocuparía todo el ancho del contenedor;
-     lo limitamos para que no domine la pantalla en móvil. */
-  .profile-picture {
-    max-width: 320px;
-    margin: 0 auto;
-  }
-
-  .div4 {
-    grid-column: 1;
-    grid-row: 3;
-    padding: 0;
-    font-size: 1rem;
-  }
-}
-
-/* Small mobile */
-@media (max-width: 480px) {
-
-  .div4 {
-    font-size: 0.95rem;
-  }
+@media (min-width: 900px) {
+  .titulo { grid-column: 1 / 5; }
+  .texto { grid-column: 5 / 12; }
 }

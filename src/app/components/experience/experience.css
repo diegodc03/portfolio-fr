@@ -1,142 +1,79 @@
-/* ============================================================
-   EXPERIENCE COMPONENT — experience.css
-   ============================================================ */
-
-/* --- MAIN LAYOUT (2 → 3 column grid) --- */
-.main-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin: 0 auto;
-  padding: 80px 8%;          /* was 100px 12% */
-  box-sizing: border-box;
-  width: 100%;
+:host {
+  display: block;
+  view-timeline-name: --experiencia;
 }
 
-/* Section headings */
-.section-title {
-  color: var(--accent-blue);
-  border-bottom: 2px solid var(--border-light);
-  padding-bottom: 10px;
-  margin-bottom: 30px;
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-}
-
-/* --- TIMELINE ITEMS --- */
-.timeline-item {
-  display: grid;
-  grid-template-columns: 80px 1fr;   /* was 90px */
-  gap: 12px;
-  margin-bottom: 0;
-  color: var(--text-primary);
-}
-
-.timeline-date {
-  text-align: right;
-  font-weight: bold;
-  font-size: 0.8rem;
-  padding-top: 22px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.timeline-content {
-  padding-left: 22px;
-  padding-bottom: 36px;
+.linea-tiempo {
   position: relative;
-  border-left: 2px solid var(--border-subtle);
+  padding-block: var(--esp-seccion);
 }
 
-/* Dot on the line */
-.timeline-content::before {
-  content: '';
+.progreso {
   position: absolute;
-  left: -6px;
-  top: 26px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  z-index: 1;
+  inset: var(--esp-seccion) auto var(--esp-seccion) calc(var(--margen-pagina) / 2);
+  width: 2px;
+  background: var(--color-acento);
+  transform-origin: top;
+  transform: scaleY(var(--progress, 0));
 }
 
-/* Remove line from last item in each column */
-.timeline-item:last-child .timeline-content {
-  border-left-color: transparent;
+/* `crecer` vive en styles.css: Angular no renombra referencias dentro de @supports */
+@supports (animation-timeline: view()) {
+  .progreso {
+    animation: crecer linear both;
+    animation-timeline: --experiencia;
+    animation-range: contain 0% contain 100%;
+  }
 }
 
-.timeline-item:last-child .timeline-content::before {
-  border: 2px solid var(--border-subtle);
-  background: transparent;
+.capitulo { row-gap: var(--esp-8); }
+.capitulo + .capitulo { margin-top: var(--esp-seccion); }
+
+.entrada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--esp-6);
 }
 
-/* Role & company text */
-.role    { margin: 0 0 4px; font-size: clamp(0.95rem, 1.3vw, 1.1rem); }
-.company { margin: 0 0 12px; color: var(--text-secondary); font-size: 0.9rem; }
-
-/* Task list */
-.task-list {
-  margin: 0 0 14px;
-  padding-left: 18px;
-  color: var(--text-secondary);
-  font-size: 0.88rem;
-  line-height: 1.7;
+.anio {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-anio);
+  line-height: 1;
+  color: var(--color-acento);
+  align-self: start;
+  padding-top: var(--esp-4);
 }
 
-.task-list li { margin-bottom: 4px; }
+.cuerpo { padding-block: var(--esp-6); }
+.periodo { color: var(--color-texto-suave); }
+h3 { font-size: var(--texto-xl); margin-top: var(--esp-2); }
+.empresa { color: var(--color-texto-suave); }
 
-/* Tech stack tags */
-.tech-tags {
+.tareas {
+  margin: var(--esp-4) 0 0;
+  padding-left: 1.1rem;
+  max-width: 40rem;
+}
+
+.tareas li { margin-bottom: var(--esp-2); }
+
+.stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--esp-2) var(--esp-4);
+  margin: var(--esp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-acento);
 }
 
-.tag {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 1px solid var(--accent-blue);
-  color: var(--accent-blue);
-  background: color-mix(in srgb, var(--accent-blue) 8%, transparent);
+/* Solo en escritorio: rejilla editorial y año fijado */
+@media (min-width: 900px) {
+  .entrada { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .anio { grid-column: 1 / 4; position: sticky; top: calc(var(--alto-navbar) + var(--esp-6)); }
+  .cuerpo { grid-column: 5 / 12; }
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
-/* Tablet → 1 column */
-@media (max-width: 900px) {
-  .main-container {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 60px 6%;
-  }
-}
-
-/* Mobile → compact date layout */
-@media (max-width: 600px) {
-  .main-container {
-    padding: 40px 5%;
-    gap: 32px;
-  }
-
-  .timeline-item {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .timeline-date {
-    text-align: left;
-    padding-top: 0;
-    margin-left: 22px;
-    font-size: 0.75rem;
-  }
-
-  .timeline-content {
-    border-left: 2px solid var(--border-light);
-    padding-bottom: 28px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .progreso { animation: none; transform: none; }
 }

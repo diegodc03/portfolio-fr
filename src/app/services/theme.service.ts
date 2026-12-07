@@ -74,9 +74,37 @@ export class ThemeService {
     this.persistPreference(preference);
   }
 
-  /** Alterna entre claro/oscuro de forma explícita (deja de seguir 'system'). */
-  toggle(): void {
-    this.setPreference(this.isDark() ? 'light' : 'dark');
+  /**
+   * Alterna entre claro/oscuro (deja de seguir 'system'). Si el navegador lo permite,
+   * el tema nuevo se descubre en círculo desde `origin` (ADR-0004).
+   */
+  toggle(origin?: { x: number; y: number }): void {
+    const next: ResolvedTheme = this.isDark() ? 'light' : 'dark';
+    const apply = () => {
+      this.setPreference(next);
+      // Síncrono: la View Transition captura el DOM al volver del callback.
+      this.applyThemeToDom(next);
+    };
+
+    const doc = this.document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    const reduced =
+      this.isBrowser && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (!this.isBrowser || reduced || typeof doc.startViewTransition !== 'function') {
+      apply();
+      return;
+    }
+
+    const root = doc.documentElement;
+    if (origin) {
+      root.style.setProperty('--vt-x', `${origin.x}px`);
+      root.style.setProperty('--vt-y', `${origin.y}px`);
+    }
+    root.classList.add('vt-theme');
+    const clean = () => root.classList.remove('vt-theme');
+    doc.startViewTransition(apply).finished.then(clean, clean);
   }
 
   private applyThemeToDom(theme: ResolvedTheme): void {

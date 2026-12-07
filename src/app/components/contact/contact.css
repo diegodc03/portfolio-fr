@@ -1,177 +1,39 @@
-/* ============================================================
-   CONTACT COMPONENT — contact.css
-   ============================================================ */
+h3 { font-size: var(--texto-xl); margin-bottom: var(--esp-4); }
 
-.parent {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  width: 100%;
+.principal,
+.redes {
+  border-top: var(--borde-ancho) solid var(--color-borde);
+  padding-top: var(--esp-6);
+  align-self: start;
 }
 
-.div1 {
-  grid-column: 1 / -1;
+.principal p { max-width: 38rem; }
+
+.correo {
+  margin-top: var(--esp-6);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(var(--texto-l), 4vw, var(--texto-xxl));
+  overflow-wrap: anywhere;
 }
 
-.div2 { grid-row: 2; }
-.div3 { grid-row: 2; }
-
-/* --- CONTACT CARD --- */
-.contact-card {
-  background-color: var(--bg-tertiary);
-  padding: 36px;
-  border-radius: 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 260px;
-}
-
-.contact-card h3 {
-  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-  margin: 0 0 16px;
-  font-weight: 600;
-  color: var(--text-dark);
-}
-
-.contact-card p {
-  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-  line-height: 1.6;
-  color: var(--text-dark);
-  margin: 0 0 24px;
-}
-
-.email-link {
-  color: var(--text-dark);
-  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-  text-decoration: none;
-  font-weight: bold;
-  border-bottom: 1px solid var(--border-strong);
-  padding-bottom: 2px;
-  transition: border-color 0.3s;
-  display: inline-block;
-  word-break: break-all;    /* prevent overflow on narrow screens */
-}
-
-.email-link:hover {
-  border-color: var(--text-dark);
-  text-decoration: underline;
-}
-
-/* Status dot */
-.status-indicator {
+.estado {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 32px;
-  font-size: 0.88rem;
-  color: var(--text-dark);
+  gap: var(--esp-3);
+  margin-top: var(--esp-8);
 }
 
-.dot {
+.punto {
   width: 10px;
   height: 10px;
   flex-shrink: 0;
-  background-color: var(--accent-green);
   border-radius: 50%;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--accent-green) 60%, transparent);
+  background: var(--color-exito);
 }
 
-/* --- SOCIAL LINKS --- */
-.social-links {
-  padding-top: 8px;
-  display: flex;
-  flex-direction: column;
-}
+.botones { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
 
-.social-links h4 {
-  font-size: 1rem;
-  margin: 0 0 20px;
-  color: var(--text-soft);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.contact-link-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.contact-link-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  background-color: var(--bg-secondary);
-}
-
-.contact-linkedin { color: color-mix(in srgb, var(--accent-blue) 60%, var(--brand-linkedin) 40%); }
-.contact-github   { color: var(--text-primary); }
-.contact-email    { color: color-mix(in srgb, var(--accent-green) 60%, var(--brand-email) 40%); }
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
-@media (max-width: 900px) {
-  .contact-card {
-    padding: 28px;
-  }
-}
-
-@media (max-width: 768px) {
-  .parent {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .div2,
-  .div3 {
-    grid-row: auto;
-    grid-column: 1;
-  }
-
-  .contact-card {
-    padding: 24px;
-    min-height: auto;
-    border-radius: 20px;
-  }
-
-  .social-links {
-    padding-top: 0;
-  }
-
-  .social-links h4 {
-    text-align: center;
-    margin-bottom: 16px;
-  }
-
-  .links-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .contact-card {
-    padding: 20px;
-    border-radius: 16px;
-  }
-
-  .links-grid {
-    grid-template-columns: 1fr;
-  }
+@media (min-width: 900px) {
+  .principal { grid-column: 1 / 8; }
+  .redes { grid-column: 9 / -1; }
 }
